@@ -1,0 +1,1865 @@
+{
+  "采集写入中断。请保留实验目录并从数据库恢复。": ["Acquisition was interrupted. Keep the experiment folder and recover from its database.", "収集が中断されました。実験フォルダーを保持し、データベースから復旧してください。"],
+  "起终点使用同一车上参考点；进入起点前先匀速，过终点后再减速。": ["Use the same point on the vehicle at both markers. Reach steady speed before the start and slow after the finish.", "同じ車両上の基準点で始点と終点を判定し、始点前で定速に達し、終点通過後に減速してください。"],
+  "车辆速度（无水实验）": ["Vehicle speed (dry run)", "車速（無散水試験）"],
+  "连接模拟车端": ["Connect simulated vehicle", "模擬車両に接続"],
+  "断开车端": ["Disconnect vehicle", "車両を切断"],
+  "应用设速": ["Apply target speed", "目標速度を適用"],
+  "模拟起步": ["Simulate moving off", "模擬発進"],
+  "模拟停车": ["Simulate stopping", "模擬停止"],
+  "速度来源": ["Speed source", "速度の取得元"],
+  "模拟反馈 {0} m/s · 已接受 {1} m/s": ["Simulated feedback {0} m/s · Accepted target {1} m/s", "模擬フィードバック {0} m/s · 受理済み目標 {1} m/s"],
+  "等待模拟车速反馈": ["Waiting for simulated feedback", "模擬車速を待機中"],
+  "人工计时 · 模拟车端可连接": ["Manual timing · Vehicle simulation available", "手動計時 · 模擬車両に接続可能"],
+  "人工计时 · 实车接口待验证": ["Manual timing · Vehicle interface pending validation", "手動計時 · 実車インターフェースは検証待ち"],
+  "车端已断开": ["Vehicle disconnected", "車両との接続が切断されました"],
+  "停车并等待车速反馈后再设速": ["Stop and wait for speed feedback before applying a target.", "停止して車速フィードバックを待ってから目標速度を設定してください。"],
+  "等待车端接受设速": ["Waiting for the vehicle to accept the target", "車両側の目標速度受理を待機中"],
+  "车端已接受设速": ["Vehicle accepted the target", "車両側が目標速度を受理しました"],
+  "车端拒绝设速": ["Vehicle rejected the target", "車両側が目標速度を拒否しました"],
+  "车端设速回执超时": ["Vehicle target acknowledgment timed out", "車両側の目標速度応答がタイムアウトしました"],
+  "车速反馈超时": ["Speed feedback timed out", "車速フィードバックがタイムアウトしました"],
+  "请先应用当前目标速度，再模拟起步": ["Apply the current target before simulating motion.", "現在の目標速度を適用してから模擬発進してください。"],
+  "采集故障，已释放车端": ["Acquisition failed. Vehicle connection released.", "収集エラーのため車両との接続を解放しました。"],
+  "车速队列积压": ["Vehicle feedback queue overflow", "車速フィードバックキューが上限に達しました"],
+  "人工计时": ["Manual timing", "手動計時"],
+  "模拟车速": ["Simulated vehicle speed", "模擬車速"],
+  "人工计时速度由测量区长度和用时计算。模拟车速按带时标的反馈计算，缺失区间不计入平均速度。车速与标签覆盖分别判定。": ["Manual speed uses track length and elapsed time. Simulated speed uses timestamped feedback and excludes missing intervals from the average. Speed and tag coverage are evaluated separately.", "手動計時の速度は区間長と所要時間から算出します。模擬車速は時刻付きのフィードバックから算出し、欠測区間を平均に含めません。車速とタグのカバレッジは個別に評価します。"],
+  "车辆反馈速度": ["Vehicle speed feedback", "車速フィードバック"],
+  "反馈均速m/s": ["Mean feedback speed (m/s)", "平均フィードバック車速 (m/s)"],
+  "人工计时m/s": ["Manual timing speed (m/s)", "手動計時速度 (m/s)"],
+  "反馈覆盖率": ["Feedback time coverage", "フィードバック有効時間率"],
+  "标签覆盖结果": ["Tag coverage result", "タグカバレッジの結果"],
+  "暂无车辆速度数据": ["No vehicle speed data yet", "車速データがありません"],
+  "车速（m/s） · 蓝色为反馈，橙色为目标": ["Speed (m/s) · Blue is feedback, orange is target", "車速 (m/s) · 青はフィードバック、オレンジは目標"],
+  "截面方向": ["Section direction", "断面の向き"],
+  "显示方式": ["Display style", "表示方式"],
+  "Z–X 正面": ["Z–X front view", "Z–X 正面"],
+  "Z–Y 侧面": ["Z–Y side view", "Z–Y 側面"],
+  "实测点": ["Measured points", "実測点"],
+  "连续色温图": ["Continuous heatmap", "連続ヒートマップ"],
+  "固定 X，横轴为距天线平面 Y，纵轴为离地高度 Z。": ["X is fixed. The horizontal axis is distance from the antenna plane (Y), and the vertical axis is height above ground (Z).", "Xを固定し、横軸はアンテナ面からの距離Y、縦軸は地上高Zです。"],
+  "连续色温图只使用采样充分的测点。": ["The heatmap uses points with sufficient samples.", "ヒートマップには、サンプルが十分な測点を使用します。"],
+  "{0} 列": ["Column {0}", "{0} 列"],
+  "OnChipRSSI 原始码": ["Raw OnChipRSSI code", "OnChipRSSI 生コード"],
+  "秒 · 越短越好": ["Seconds · shorter is better", "秒 · 短いほど良好"],
+  "底色为插值估计": ["Background colors are interpolated estimates", "背景色は補間による推定値"],
+  "采样充分": ["Sufficient samples", "サンプル十分"],
+  "有效点不足，未生成色温图。": ["Too few usable points to draw a heatmap.", "有効な測点が不足しているため、ヒートマップを表示できません。"],
+  "Y 距离（cm）": ["Y distance (cm)", "Y 距離（cm）"],
+  "X 横向（cm）": ["X lateral (cm)", "X 横方向（cm）"],
+  "Z 高度（cm）": ["Z height (cm)", "Z 高さ（cm）"],
+  "标签编号须使用有效的测点位置和编号，例如 E1": ["Use valid grid positions and tag labels such as E1.","有効な点群位置と E1 のようなタグ番号を指定してください。"],
+  "标签编号不能重复": ["Tag labels must be unique.","タグ番号は重複できません。"],
+  "恢复此空位会造成标签编号重复": ["Restoring this position would duplicate a tag label.","この空き位置を戻すとタグ番号が重複します。"],
+  "列数或行数改变后须重新设置标签编号": ["Set tag labels again after resizing the grid.","点群のサイズを変更した後はタグ番号を設定し直してください。"],
+  "列数或行数改变。清空绑定、空位和标签编号？": ["The grid size has changed. Clear bindings, empty positions, and tag labels?","点群のサイズが変わります。タグ登録、空き位置、タグ番号を消去しますか？"],
+  "标记或取消空位": ["Toggle empty position","空き位置を切り替える"],
+  "空位": ["Empty","空き"],
+  "空位须用测点编号列表表示": ["Empty positions must be a list of point IDs.","空き位置は測点番号のリストで指定してください。"],
+  "空位测点编号重复或超出点阵范围": ["Empty position IDs must be unique and within the grid.","空き位置の測点番号が重複しているか、点群の範囲外です。"],
+  "空位不能绑定标签": ["An empty position cannot have a tag binding.","空き位置にはタグを登録できません。"],
+  "请先解绑当前测点，再标记为空位": ["Unbind this point before marking it empty.","空き位置にする前に、この測点のタグ登録を解除してください。"],
+  "点阵至少需要保留一个标签测点": ["Keep at least one active tag position.","タグを置く測点を少なくとも1点残してください。"],
+  "列数或行数改变后须重新设置空位": ["Set empty positions again after resizing the grid.","列数または行数を変更した後は、空き位置を設定し直してください。"],
+  "列数或行数改变。清空绑定和空位设置？": ["The grid size has changed. Clear tag bindings and empty positions?","点群のサイズが変わります。タグ登録と空き位置の設定を消去しますか？"],
+  "{0} 已标记为空位": ["{0} marked empty","{0} を空き位置に設定しました"],
+  "{0} 已恢复为标签测点": ["{0} restored as a tag position","{0} をタグの測点に戻しました"],
+  "已绑定 {0}/{1} · 空位 {2} · 当前 {3}": ["Bound {0}/{1} · Empty {2} · Current {3}","登録 {0}/{1} · 空き {2} · 選択中 {3}"],
+  "文件含 {0} 个空位。": ["The file marks {0} positions as empty.","ファイルには空き位置が {0} 点あります。"],
+  "{0}枚标签 · {1} 个空位；点阵宽 {2}、高 {3} {4}；距离：{5} {6}": ["{0} tags · {1} empty positions. Grid width {2}, height {3} {4}. Distances: {5} {6}","タグ{0}枚 · 空き{1}点。点群の幅 {2}、高さ {3} {4}。距離：{5} {6}"],
+  "显示旋转中心（＋）": ["Show rotation center (+)","回転中心を表示（＋）"],
+  "层距": ["Plane spacing","面間隔"],
+  "缩小显示层距": ["Reduce displayed plane spacing","表示間隔を狭める"],
+  "恢复 100% 层距": ["Reset plane spacing to 100%","間隔を100%に戻す"],
+  "增大显示层距": ["Increase displayed plane spacing","表示間隔を広げる"],
+  "启用 1 根天线": ["1 antenna enabled","有効アンテナ 1 本"],
+  "计划值": ["Planned","計画値"],
+  "已保存的天线配置": ["Saved antenna configurations","保存済みアンテナ構成"],
+  "显示已停用配置": ["Show archived configurations","停止中の構成を表示"],
+  "选用所选配置": ["Use selected configuration","選択した構成を使用"],
+  "删除所选配置": ["Delete selected configuration","選択した構成を削除"],
+  "停用所选配置": ["Archive selected configuration","選択した構成を停止"],
+  "重新启用所选配置": ["Restore selected configuration","選択した構成を再有効化"],
+  "已有采样记录的配置可停用，并保留历史结果。": ["Archive configurations with runs to retain their historical results.","試験記録のある構成は停止でき、過去の結果は保持されます。"],
+  "安装参数（Y为距离方向，Z为离地高度）": ["Mounting parameters (Y: distance, Z: height)","設置パラメータ（Y：距離、Z：地上高）"],
+  "安装参数 · {0}": ["Mounting parameters · {0}","設置パラメータ · {0}"],
+  "新配置": ["New configuration","新規構成"],
+  "位置使用第2页选择的cm/m。已有采样记录的安装参数请另存为新配置。": ["Positions use the cm/m unit from page 2. Save mounting changes to a used setup as a new configuration.","位置の単位はページ2で選択したcm/mです。使用済み構成の設置変更は新規構成として保存してください。"],
+  "保存修改": ["Save changes","変更を保存"],
+  "报告显示名称（可选）": ["Report display names (optional)","報告書の表示名（任意）"],
+  "英文显示名称": ["English display name","英語の表示名"],
+  "日文显示名称": ["Japanese display name","日本語の表示名"],
+  "保存显示名称": ["Save display names","表示名を保存"],
+  "已停用": ["Archived","停止中"],
+  "已使用": ["Used","使用済み"],
+  "未使用": ["Unused","未使用"],
+  "请选择要用于采样的天线配置": ["Select an antenna configuration for sampling","計測用のアンテナ構成を選択してください"],
+  "请先选中一套天线配置": ["Select an antenna configuration first","先にアンテナ構成を選択してください"],
+  "只能直接修改尚未使用的配置，其他配置请另存": ["Only unused configurations can be edited in place. Save other changes as a new configuration.","直接編集できるのは未使用の構成のみです。他の変更は新規構成として保存してください。"],
+  "天线配置已更新": ["Antenna configuration updated","アンテナ構成を更新しました"],
+  "报告显示名称已保存": ["Report display names saved","報告書の表示名を保存しました"],
+  "停用配置 {0} · {1}？历史结果仍可查看。": ["Archive {0} · {1}? Historical results will remain available.","{0} · {1} を停止しますか？ 過去の結果は引き続き閲覧できます。"],
+  "删除未使用的配置 {0} · {1}？": ["Delete unused configuration {0} · {1}?","未使用の構成 {0} · {1} を削除しますか？"],
+  "天线配置已停用": ["Antenna configuration archived","アンテナ構成を停止しました"],
+  "天线配置已重新启用": ["Antenna configuration restored","アンテナ構成を再有効化しました"],
+  "未使用的天线配置已删除": ["Unused antenna configuration deleted","未使用のアンテナ構成を削除しました"],
+  "原三维点图": ["Original 3D point plot","従来の3D測点図"],
+  "多距离剖面对比": ["Multi-distance section maps","距離別の断面比較"],
+  "三维配置对比": ["3D configuration comparison","3D構成比較"],
+  "可比较的采样条件": ["Comparable sampling conditions","比較可能な計測条件"],
+  "暂无可展示的完整平面采样": ["No completed plane runs to display","表示できる完了済み平面試験はありません"],
+  "从天线侧看，横向为 X，高度为 Z。": ["Viewed from the antenna. X is horizontal and Z is height.","アンテナ側から見た図です。Xは横方向、Zは高さです。"],
+  "上色指标": ["Color metric","色分けの指標"],
+  "差值基准": ["Reference configuration","比較基準の構成"],
+  "请勾选要查看的配置。": ["Check the configurations to display.","表示する構成にチェックを入れてください。"],
+  "单天线（{0}）": ["Single antenna ({0})","単一アンテナ（{0}）"],
+  "多天线（{0}）": ["Multiple antennas ({0})","複数アンテナ（{0}）"],
+  "启用 {0} 根天线": ["{0} antennas enabled","有効アンテナ {0} 本"],
+  "启用天线及朝向": ["Enabled antenna and aim","有効アンテナと方向"],
+  "原始配置名": ["Original configuration name","元の構成名"],
+  "Ant{0} · X {1} cm · Y {2} cm · 高度 {3} cm · 朝向 {4}° · 俯仰 {5}°": ["Ant{0} · X {1} cm · Y {2} cm · height {3} cm · yaw {4}° · pitch {5}°","Ant{0} · X {1} cm · Y {2} cm · 高さ {3} cm · 方位 {4}° · 仰角 {5}°"],
+  "{0} 次查询": ["{0} queries","クエリ {0} 回"],
+  "暂无查询记录": ["No queries recorded","クエリ記録なし"],
+  "无有效RSSI": ["No valid RSSI","有効RSSIなし"],
+  "已选 {0} 套配置": ["{0} configurations selected","{0} 構成を選択中"],
+  "测温通过轮次": ["Passing temperature runs","温度判定に合格した回数"],
+  "RSSI 和测温均达标": ["Passes both RSSI and temperature criteria","RSSI・温度の両方に合格"],
+  "基准": ["Reference","基準"],
+  "条件": ["Condition","条件"],
+  "向左旋转": ["Rotate left","左に回転"],
+  "向右旋转": ["Rotate right","右に回転"],
+  "缩小": ["Zoom out","縮小"],
+  "放大": ["Zoom in","拡大"],
+  "平面测温稳定性判定": ["Plane temperature stability criteria","平面温度読取の安定性判定"],
+  "温度更新间隔P95上限 (s)": ["Max temperature update P95 (s)","温度更新間隔P95の上限（秒）"],
+  "温度未更新超时 (s)": ["Temperature timeout (s)","温度更新タイムアウト（秒）"],
+  "每标签最少有效温度条数": ["Min valid temperatures per tag","タグごとの最少有効温度数"],
+  "查看温度判定设置": ["Show temperature criteria","温度の判定条件を表示"],
+  "实时温度": ["Live temperature","リアルタイム温度"],
+  "首次有效读温": ["First valid temperature","初回有効温度"],
+  "有效温度更新频率": ["Valid temperature update rate","有効温度の更新頻度"],
+  "温度更新间隔P95": ["Update interval P95","温度更新間隔P95"],
+  "最长无有效温度": ["Longest temperature gap","最長温度未更新時間"],
+  "温度超时次数": ["Temperature timeouts","温度タイムアウト回数"],
+  "静态温度标准差": ["Static temperature SD","静止時の温度標準偏差"],
+  "每段 {0} s · P95 ≤ {1} s · 最长未更新 ≤ {2} s · 至少 {3} 条有效温度（第1页设置）": ["{0} s per run · P95 ≤ {1} s · max gap ≤ {2} s · at least {3} valid temperatures (set on page 1)","1回 {0} 秒 · P95 ≤ {1} 秒 · 最長未更新 ≤ {2} 秒 · 有効温度 {3} 件以上（ページ1で設定）"],
+  "每段 {0} s · P95 ≤ {1} s · 最长未更新 ≤ {2} s · 至少 {3} 条有效温度（本轮记录）": ["{0} s per run · P95 ≤ {1} s · max gap ≤ {2} s · at least {3} valid temperatures (recorded for this run)","1回 {0} 秒 · P95 ≤ {1} 秒 · 最長未更新 ≤ {2} 秒 · 有効温度 {3} 件以上（選択した試験の設定）"],
+  "超时 {0} s": ["Stale {0} s","超過 {0} 秒"],
+  "{0} s 前": ["{0} s ago","{0} 秒前"],
+  "等待有效温度": ["Waiting for valid temperature","有効温度を待機中"],
+  "{0} 温度曲线": ["{0} temperature trace","{0} 温度曲線"],
+  "该轮没有测温稳定性统计": ["No temperature stability metrics for this run","この試験に温度安定性の記録がありません"],
+  "开始采样后显示实时温度": ["Live temperature appears when sampling starts","計測開始後にリアルタイム温度を表示"],
+  "当前温度有效且未超时 {0}/{1} 枚": ["Fresh valid temperature {0}/{1} tags","最新の有効温度 {0}/{1} タグ"],
+  "最近有效 {0} °C · {1} s 前": ["Last valid {0} °C · {1} s ago","最終有効温度 {0} °C · {1} 秒前"],
+  "最近有效 {0} °C": ["Last valid {0} °C","最終有効温度 {0} °C"],
+  "测温稳定性通过 {0}/{1} 枚": ["Temperature stability passed {0}/{1} tags","温度安定性合格 {0}/{1} タグ"],
+  "平面测温稳定性": ["Plane temperature stability","平面温度読取の安定性"],
+  "橙色表示温度超时；静态温度标准差供比较。": ["Orange marks temperature timeouts. Static temperature SD is shown for comparison.","橙色は温度タイムアウトを示します。静止時の温度標準偏差は比較用です。"],
+  "测温稳定性通过": ["Passed temperature stability","温度安定性合格"],
+  "暂无完整的平面测温稳定性记录": ["No completed plane temperature stability runs","完了した平面温度安定性試験はありません"],
+  "有效温度数": ["Valid temperatures","有効温度数"],
+  "无有效温度": ["No valid temperature","有効温度なし"],
+  "CURRENT": ["Fresh temperature","最新温度あり"],
+  "WAITING": ["Waiting for valid temperature","有効温度を待機中"],
+  "TEMP_VALUE_MISSING": ["Tag read, temperature invalid","タグ検出・有効温度なし"],
+  "TEMP_TAG_MISSING": ["Tag not read recently","タグが最近未検出"],
+  "NO_VALID_TEMP": ["No valid temperature","有効温度なし"],
+  "设备与实验设置": [
+    "Device and Experiment Setup",
+    "機器・実験設定"
+  ],
+  "测试平面与标签绑定": [
+    "Test Plane and Tag Binding",
+    "測定面・タグ登録"
+  ],
+  "平面信号与角度测试": [
+    "Plane Signal and Angle Tests",
+    "平面信号・角度試験"
+  ],
+  "喷洒降温试验": [
+    "Spray Cooling Test",
+    "散水・冷却試験"
+  ],
+  "天线配置与对比": [
+    "Antenna Setup and Comparison",
+    "アンテナ設定・比較"
+  ],
+  "动态速度验证": [
+    "Dynamic Speed Test",
+    "走行速度試験"
+  ],
+  "结果与实验报告": [
+    "Results and Reports",
+    "結果・実験レポート"
+  ],
+  "RFID 空间点阵实验": [
+    "RFID Spatial Experiment",
+    "RFID 空間点群実験"
+  ],
+  "实验项目与设备": [
+    "Experiment and Device",
+    "実験・機器"
+  ],
+  "实验名称": [
+    "Experiment name",
+    "実験名"
+  ],
+  "连接模式": [
+    "Connection mode",
+    "接続モード"
+  ],
+  "读写器串口": [
+    "Reader serial port",
+    "リーダーのシリアルポート"
+  ],
+  "公共采样与评价条件（首次记录后固定）": [
+    "Sampling and Evaluation (locked after first recording)",
+    "共通の測定・評価条件（初回記録後は固定）"
+  ],
+  "标签角度列表 (°，逗号分隔)": [
+    "Tag angles (°, comma-separated)",
+    "タグ角度一覧（°、カンマ区切り）"
+  ],
+  "标签旋转方式": [
+    "Tag rotation axis",
+    "タグの回転方法"
+  ],
+  "安装与环境说明": [
+    "Installation and Environment Notes",
+    "設置・環境のメモ"
+  ],
+  "测试平面参数": [
+    "Test Plane Geometry",
+    "測定面の配置"
+  ],
+  "逐枚标签绑定（从天线侧看，左到右、上到下）": [
+    "Bind Tags (reader-side view: left to right, top to bottom)",
+    "タグ登録（アンテナ側から見て左→右、上→下）"
+  ],
+  "本次平面条件": [
+    "Current Plane Conditions",
+    "今回の測定面条件"
+  ],
+  "测试面编号": [
+    "Plane number",
+    "測定面番号"
+  ],
+  "实测垂直距离（所选长度单位）": [
+    "Measured perpendicular distance (selected unit)",
+    "実測の垂直距離（選択した長さ単位）"
+  ],
+  "标签角度 (°)": [
+    "Tag angle (°)",
+    "タグ角度（°）"
+  ],
+  "当前平面测点与实时结果": [
+    "Current Plane and Live Results",
+    "現在の測定面・リアルタイム結果"
+  ],
+  "手动喷洒与温度观察": [
+    "Manual Spray and Temperature Monitoring",
+    "手動散水・温度観測"
+  ],
+  "当前环境温度 (℃，每次必填)": [
+    "Ambient temperature (°C, required per test)",
+    "現在の周囲温度（℃、試験ごとに必須）"
+  ],
+  "查看标签": [
+    "Tag to display",
+    "表示するタグ"
+  ],
+  "RFID温度曲线（质量合格数据连线，缺口不跨接）": [
+    "RFID Temperature (valid samples connected; gaps left open)",
+    "RFID温度曲線（有効な値を接続、欠測区間は接続しない）"
+  ],
+  "独立保存每种实际安装方式": [
+    "Save Each Physical Antenna Arrangement Separately",
+    "実際の設置方法ごとに保存"
+  ],
+  "新配置安装参数（坐标固定：Y为距离方向，Z为离地高度）": [
+    "New Antenna Setup (Y: distance; Z: height above ground)",
+    "新しい設置条件（Y：距離方向、Z：地面からの高さ）"
+  ],
+  "配置名称": [
+    "Configuration name",
+    "設定名"
+  ],
+  "当前平面与角度的配置对比（有效完整采样）": [
+    "Configuration Comparison at Current Plane and Angle",
+    "現在の測定面・角度における設定比較（完了した有効測定）"
+  ],
+  "动态通过条件": [
+    "Dynamic Pass Conditions",
+    "走行試験の条件"
+  ],
+  "标签—天线垂直距离(m)": [
+    "Tag-to-antenna perpendicular distance (m)",
+    "タグとアンテナの垂直距離（m）"
+  ],
+  "逐次通过记录": [
+    "Individual Pass Records",
+    "各走行の記録"
+  ],
+  "平面实验": [
+    "Plane experiment",
+    "平面試験"
+  ],
+  "公共设置已保存": [
+    "Common settings saved",
+    "共通設定を保存しました"
+  ],
+  "已新建实验，沿用点阵、绑定及配置；固定条件可重新设置。": [
+    "New experiment created with the current grid, bindings and configurations. Fixed conditions can now be changed.",
+    "点群・タグ登録・アンテナ設定を引き継いで実験を新規作成しました。固定条件を変更できます。"
+  ],
+  "已恢复设置、绑定和已完成记录；意外退出的在途试验标记INTERRUPTED，须重新采集。": [
+    "Settings, bindings and completed records restored. An unfinished test is marked INTERRUPTED and must be measured again.",
+    "設定・タグ登録・完了記録を復元しました。異常終了時の測定は「中断」とし、再測定が必要です。"
+  ],
+  "演示模式": [
+    "Demo mode",
+    "デモモード"
+  ],
+  "连接/初始化中，硬件模式请将目标标签放近供校准": [
+    "Connecting/initializing. In hardware mode, place tags nearby to acquire calibration data.",
+    "接続・初期化中です。実機では校正情報を取得するためタグを近くに置いてください。"
+  ],
+  "设备已断开": [
+    "Device disconnected",
+    "機器を切断しました"
+  ],
+  "新配置已保存，请核对实际安装后勾选确认。": [
+    "New configuration saved. Check the physical installation and confirm it before sampling.",
+    "新しい設定を保存しました。実際の設置を確認し、確認欄にチェックしてください。"
+  ],
+  "当前条件完成 {0}/{1} 次；全计划约 {2} 个采样段、净采样 {3} 分钟（不含移动/调整）。每段同时登记本面所有标签。": [
+    "Current condition: {0}/{1} trials; full plan: about {2} segments, {3} min sampling (excluding movement/adjustment). Each segment records all tags on this plane.",
+    "現在の条件：{0}/{1}回完了。全計画：約{2}区間、測定時間{3}分（移動・調整を除く）。各区間で面内の全タグを記録します。"
+  ],
+  "已绑定 {0}/{1} · 当前 {2}": [
+    "Bound {0}/{1} · Current {2}",
+    "登録済み {0}/{1}・選択中 {2}"
+  ],
+  "正在识别 {0}：只将本次一枚未绑定标签放近天线": [
+    "Identifying {0}: bring only one unbound tag close to the antenna",
+    "{0}を識別中：未登録タグを1枚だけアンテナに近づけてください"
+  ],
+  "已生成模拟绑定；不能用于真实标签试验": [
+    "Simulated bindings created; do not use them for real-tag experiments",
+    "模擬タグを登録しました。実タグの試験には使用できません。"
+  ],
+  "试验 {0} 开始": [
+    "Test {0} started",
+    "試験{0}を開始しました"
+  ],
+  "#{0} {1} / {2} / Y={3}m / 标签角度{4}°": [
+    "#{0} {1} / {2} / Y={3}m / tag angle {4}°",
+    "#{0} {1} / {2} / Y={3}m / タグ角度{4}°"
+  ],
+  "喷洒开始标记；有效基准{0}/{1}，无基准标签会单独标记。": [
+    "Spray start marked; valid baselines {0}/{1}. Tags without baselines are marked separately.",
+    "散水開始を記録しました。有効基準{0}/{1}。基準のないタグは別に表示します。"
+  ],
+  "喷洒结束已记录；持续观察温度": [
+    "Spray end recorded; continuing temperature observation",
+    "散水終了を記録しました。温度観測を継続します。"
+  ],
+  "#{0} {1} / {2}，数据已保存": [
+    "#{0} {1} / {2}, data saved",
+    "#{0} {1} / {2}、データを保存しました"
+  ],
+  "已导入{0}条可选参考曲线，仅供喷洒对照；以喷洒开始为0对齐": [
+    "Imported {0} optional reference samples for curve comparison only; spray start is time zero",
+    "参考曲線を{0}件読み込みました。散水開始を0秒とした曲線比較のみを行います。"
+  ],
+  "尚未识别标签": [
+    "No tag identified yet",
+    "タグ未識別"
+  ],
+  "未连接读写器": [
+    "Reader not connected",
+    "リーダー未接続"
+  ],
+  "准备就绪后开始采样": [
+    "Start sampling when ready",
+    "準備が整ったら測定を開始してください"
+  ],
+  "尚未建立实验目录": [
+    "Experiment folder not created yet",
+    "実験フォルダー未作成"
+  ],
+  "先采集基准，再手动记录喷洒开始/结束": [
+    "Acquire baselines, then manually mark spray start/end",
+    "基準値を取得してから、散水の開始・終了を手動で記録してください"
+  ],
+  "单天线正对": [
+    "Single antenna facing tags",
+    "単一アンテナ・正対"
+  ],
+  "新实验（沿用设置）": [
+    "New Experiment (Keep Setup)",
+    "新規実験（設定を引き継ぐ）"
+  ],
+  "恢复实验与进度": [
+    "Restore Experiment",
+    "実験・進捗を復元"
+  ],
+  "加载项目设置": [
+    "Load Project Settings",
+    "プロジェクト設定を読込"
+  ],
+  "保存项目设置": [
+    "Save Project Settings",
+    "プロジェクト設定を保存"
+  ],
+  "每次定时采样 (s)": [
+    "Sampling duration (s)",
+    "1回の測定時間（s）"
+  ],
+  "每条件重复次数": [
+    "Repeats per condition",
+    "各条件の繰返し回数"
+  ],
+  "每次天线访问读取数": [
+    "Reads per antenna visit",
+    "アンテナ1巡回あたりの読取回数"
+  ],
+  "每标签最少有效/达标读取": [
+    "Minimum valid/qualifying reads per tag",
+    "タグごとの最少有効・合格読取数"
+  ],
+  "覆盖RSSI下限 (原始码)": [
+    "Coverage RSSI threshold (raw code)",
+    "読取範囲のRSSI下限（生値）"
+  ],
+  "静态RSSI标准差上限": [
+    "Maximum static RSSI standard deviation",
+    "静止時RSSI標準偏差の上限"
+  ],
+  "读取中断阈值 (s)": [
+    "Read interruption threshold (s)",
+    "読取中断の判定間隔（s）"
+  ],
+  "要求合格标签率 (%)": [
+    "Required qualifying tag rate (%)",
+    "必要な合格タグ率（%）"
+  ],
+  "条件要求通过率 (%)": [
+    "Required condition pass rate (%)",
+    "条件ごとの必要合格率（%）"
+  ],
+  "速度允许误差 (±%)": [
+    "Allowed speed error (±%)",
+    "速度の許容誤差（±%）"
+  ],
+  "测温RSSI下限": [
+    "Temperature-quality RSSI minimum",
+    "温度判定用RSSI下限"
+  ],
+  "测温RSSI上限": [
+    "Temperature-quality RSSI maximum",
+    "温度判定用RSSI上限"
+  ],
+  "列数": [
+    "Columns",
+    "列数"
+  ],
+  "行数": [
+    "Rows",
+    "行数"
+  ],
+  "横向中心间距": [
+    "Horizontal center spacing",
+    "横方向の中心間隔"
+  ],
+  "纵向中心间距": [
+    "Vertical center spacing",
+    "縦方向の中心間隔"
+  ],
+  "点阵中心离地高度": [
+    "Grid center height above ground",
+    "点群中心の地上高"
+  ],
+  "相对参考中心横向偏移": [
+    "Lateral offset from reference center",
+    "基準中心からの横方向オフセット"
+  ],
+  "首个平面垂直距离": [
+    "First plane perpendicular distance",
+    "最初の測定面までの垂直距離"
+  ],
+  "测试面数量（包含首面）": [
+    "Number of planes (including first)",
+    "測定面数（最初の面を含む）"
+  ],
+  "每次移动距离": [
+    "Distance moved per step",
+    "各ステップの移動距離"
+  ],
+  "开始基准采集": [
+    "Start Baseline",
+    "基準測定を開始"
+  ],
+  "记录喷洒开始": [
+    "Mark Spray Start",
+    "散水開始を記録"
+  ],
+  "记录喷洒结束": [
+    "Mark Spray End",
+    "散水終了を記録"
+  ],
+  "结束观察并保存": [
+    "Finish and Save",
+    "観測終了・保存"
+  ],
+  "取消试验": [
+    "Cancel Test",
+    "試験を取消"
+  ],
+  "可选参考CSV": [
+    "Optional Reference CSV",
+    "任意の参考CSV"
+  ],
+  "天线": [
+    "Antenna",
+    "アンテナ"
+  ],
+  "启用": [
+    "Enabled",
+    "使用"
+  ],
+  "离地高度": [
+    "Height above ground",
+    "地上高"
+  ],
+  "朝向°": [
+    "Yaw (°)",
+    "左右の向き（°）"
+  ],
+  "俯仰°": [
+    "Pitch (°)",
+    "上下の傾き（°）"
+  ],
+  "先保存至少一套配置，再开始第3或第6页试验。": [
+    "Save at least one antenna configuration before starting page 3 or page 6.",
+    "第3・第6画面の試験前に、アンテナ設定を少なくとも1件保存してください。"
+  ],
+  "更新并打开交互HTML报告": [
+    "Update and Open HTML Report",
+    "更新してHTMLレポートを開く"
+  ],
+  "打开数据文件夹": [
+    "Open Data Folder",
+    "データフォルダーを開く"
+  ],
+  "导出全部CSV与JSON": [
+    "Export All CSV and JSON",
+    "CSV・JSONをすべて出力"
+  ],
+  "请先结束或取消当前试验": [
+    "Finish or cancel the current test first",
+    "先に現在の試験を終了または取り消してください"
+  ],
+  "已有试验记录。请先点击“新实验（沿用设置）”，再修改固定条件或绑定。旧记录保留。": [
+    "This experiment already has records. Click New Experiment (Keep Setup) before changing fixed conditions or bindings. Existing records are retained.",
+    "記録済みの実験です。固定条件やタグ登録の変更前に「新規実験（設定を引き継ぐ）」を選択してください。以前の記録は保持されます。"
+  ],
+  "改变读取次数前请先断开读写器": [
+    "Disconnect the reader before changing reads per visit",
+    "読取回数を変更する前にリーダーを切断してください"
+  ],
+  "固定评价条件已锁定，请另建实验后修改；目标速度可逐次改变": [
+    "Evaluation conditions are locked. Create a new experiment to change them; target speed may vary between passes.",
+    "評価条件は固定されています。変更する場合は実験を新規作成してください。目標速度は走行ごとに変更できます。"
+  ],
+  "先断开设备，再改变读取次数": [
+    "Disconnect the device before changing the read count",
+    "機器を切断してから読取回数を変更してください"
+  ],
+  "选择含session.sqlite3的实验目录": [
+    "Select the experiment folder containing session.sqlite3",
+    "session.sqlite3を含む実験フォルダーを選択してください"
+  ],
+  "该目录没有session.sqlite3": [
+    "This folder does not contain session.sqlite3",
+    "このフォルダーにはsession.sqlite3がありません"
+  ],
+  "真实设备": [
+    "Real device",
+    "実機"
+  ],
+  "切换模式前断开设备，并另建实验目录，真实数据与演示数据不能混用": [
+    "Disconnect and create a new experiment folder before changing modes. Real and demo data cannot be mixed.",
+    "モード変更前に機器を切断し、新しい実験フォルダーを作成してください。実測とデモのデータは混在できません。"
+  ],
+  "请在第5页建立并选择天线配置": [
+    "Create and select an antenna configuration on page 5",
+    "第5画面でアンテナ設定を作成・選択してください"
+  ],
+  "已到最后一个测试面": [
+    "Already at the last test plane",
+    "最後の測定面です"
+  ],
+  "未绑定": [
+    "Unbound",
+    "未登録"
+  ],
+  "未测": [
+    "Untested",
+    "未測定"
+  ],
+  "先连接读写器并等待扫描就绪": [
+    "Connect the reader and wait until scanning is ready",
+    "リーダーを接続し、読取準備が完了するまでお待ちください"
+  ],
+  "{0}绑定成功，请安装到标记处。": [
+    "{0} bound. Attach the tag at the marked position.",
+    "{0}を登録しました。タグを対応する印の位置に固定してください。"
+  ],
+  "只有演示模式可填充模拟EPC": [
+    "Simulated EPCs are available only in demo mode",
+    "模擬EPCはデモモードでのみ登録できます"
+  ],
+  "请先连接设备": [
+    "Connect the device first",
+    "先に機器を接続してください"
+  ],
+  "；未登记EPC {0}枚。": [
+    "; unregistered EPCs: {0}.",
+    "；未登録EPC：{0}枚。"
+  ],
+  "绑定文件的点阵位置或尺寸不同，请先加载对应项目": [
+    "The binding file uses different grid positions or dimensions. Load the matching project first.",
+    "登録ファイルの点群位置・寸法が異なります。先に対応するプロジェクトを読み込んでください。"
+  ],
+  "请先连接设备，等待扫描就绪": [
+    "Connect the device and wait for scanning readiness",
+    "機器を接続し、読取準備が完了するまでお待ちください"
+  ],
+  "请核对天线配置，并勾选“已核对实际天线安装”": [
+    "Check the antenna configuration and confirm the physical installation",
+    "アンテナ設定と実際の設置を確認し、確認欄にチェックしてください"
+  ],
+  "请摆好标签角度与测试距离，并勾选确认": [
+    "Set the tag angle and distance, then confirm their placement",
+    "タグの角度と距離を合わせ、設置確認欄にチェックしてください"
+  ],
+  "请填写本次试验的实测环境温度（℃）": [
+    "Enter the measured ambient temperature (°C) for this test",
+    "今回の実測周囲温度（℃）を入力してください"
+  ],
+  "请先开始喷洒基准采集": [
+    "Start baseline acquisition first",
+    "先に散水前の基準測定を開始してください"
+  ],
+  "基准采集时间尚未达到设置值": [
+    "The required baseline acquisition time has not elapsed",
+    "設定した基準測定時間に達していません"
+  ],
+  "还没有可用的新鲜基准：请检查测温RSSI、读取条数和间隔，可继续等待或取消": [
+    "No fresh valid baseline yet. Check temperature-quality RSSI, read count and gaps; keep waiting or cancel.",
+    "新しい有効基準がまだありません。温度用RSSI、読取数、間隔を確認し、待機を続けるか取り消してください。"
+  ],
+  "请先记录喷洒开始": [
+    "Mark spray start first",
+    "先に散水開始を記録してください"
+  ],
+  "通过时间过短": [
+    "Pass duration is too short",
+    "走行時間が短すぎます"
+  ],
+  "请先停止现场喷洒并记录喷洒结束，再结束观察": [
+    "Stop spraying and mark spray end before finishing observation",
+    "現場で散水を停止し、散水終了を記録してから観測を終了してください"
+  ],
+  "可选：相对喷洒开始秒数的参考CSV": [
+    "Optional reference CSV (seconds relative to spray start)",
+    "任意の参考CSV（散水開始からの相対秒）"
+  ],
+  "参考CSV没有数据": [
+    "The reference CSV contains no data",
+    "参考CSVにデータがありません"
+  ],
+  "完成第一次采样后生成报告": [
+    "The report is generated after the first sampling run",
+    "最初の測定完了後にレポートを生成します"
+  ],
+  "还没有实验目录": [
+    "No experiment folder yet",
+    "実験フォルダーはまだありません"
+  ],
+  "{0} · 环境 {1}℃ · 灰点为测温质量范围外": [
+    "{0} · Ambient {1}°C · Gray: outside temperature-quality range",
+    "{0}・周囲温度 {1}℃・灰色：温度品質範囲外"
+  ],
+  "请检查设置": [
+    "Check Settings",
+    "設定を確認してください"
+  ],
+  "DEMO 示例数据": [
+    "DEMO Sample Data",
+    "DEMO 模擬データ"
+  ],
+  "真实设备模式": [
+    "Real Device Mode",
+    "実機モード"
+  ],
+  "绕竖直轴左右转": [
+    "Rotate left/right about vertical axis",
+    "鉛直軸まわりに左右へ回転"
+  ],
+  "上下倾斜": [
+    "Tilt up/down",
+    "上下に傾ける"
+  ],
+  "标签平面内旋转": [
+    "Rotate within the tag plane",
+    "タグ面内で回転"
+  ],
+  "长度单位": [
+    "Length unit",
+    "長さの単位"
+  ],
+  "测点": [
+    "Point",
+    "測定点"
+  ],
+  "RSSI均值": [
+    "Mean RSSI",
+    "RSSI平均"
+  ],
+  "读取数": [
+    "Reads",
+    "読取数"
+  ],
+  "最大未读s": [
+    "Max unread (s)",
+    "最長未読（s）"
+  ],
+  "喷洒前基准采集(s)": [
+    "Pre-spray baseline (s)",
+    "散水前の基準測定（s）"
+  ],
+  "计划喷洒时长(s)": [
+    "Planned spray time (s)",
+    "予定散水時間（s）"
+  ],
+  "喷洒结束后观察(s)": [
+    "Post-spray observation (s)",
+    "散水後の観測時間（s）"
+  ],
+  "目标温降(℃)": [
+    "Target drop (°C)",
+    "目標温度低下（℃）"
+  ],
+  "连续有效确认次数": [
+    "Consecutive valid confirmations",
+    "連続有効確認数"
+  ],
+  "配置编号": [
+    "Configuration ID",
+    "設定ID"
+  ],
+  "启用天线": [
+    "Active antennas",
+    "使用アンテナ"
+  ],
+  "各天线离地高度(m)": [
+    "Antenna heights (m)",
+    "各アンテナの地上高（m）"
+  ],
+  "配置": [
+    "Configuration",
+    "設定"
+  ],
+  "重复数": [
+    "Repeats",
+    "繰返し数"
+  ],
+  "通过率": [
+    "Pass rate",
+    "合格率"
+  ],
+  "查询读取率": [
+    "Query read rate",
+    "問い合わせ読取率"
+  ],
+  "单标签平均温度更新Hz": [
+    "Mean temperature updates/tag (Hz)",
+    "タグあたり平均温度更新（Hz）"
+  ],
+  "最差未读s": [
+    "Worst unread (s)",
+    "最大未読（s）"
+  ],
+  "结论": [
+    "Conclusion",
+    "判定"
+  ],
+  "目标速度(m/s)": [
+    "Target speed (m/s)",
+    "目標速度（m/s）"
+  ],
+  "测量区长度(m)": [
+    "Measurement zone length (m)",
+    "測定区間の長さ（m）"
+  ],
+  "试验": [
+    "Test",
+    "試験"
+  ],
+  "目标m/s": [
+    "Target (m/s)",
+    "目標（m/s）"
+  ],
+  "实测m/s": [
+    "Measured (m/s)",
+    "実測（m/s）"
+  ],
+  "时长s": [
+    "Duration (s)",
+    "時間（s）"
+  ],
+  "合格标签率": [
+    "Qualifying tag rate",
+    "合格タグ率"
+  ],
+  "结果": [
+    "Result",
+    "結果"
+  ],
+  "模式": [
+    "Mode",
+    "モード"
+  ],
+  "天线配置": [
+    "Antenna configuration",
+    "アンテナ設定"
+  ],
+  "平面": [
+    "Plane",
+    "測定面"
+  ],
+  "实际距离m": [
+    "Actual distance (m)",
+    "実測距離（m）"
+  ],
+  "标签角度": [
+    "Tag angle",
+    "タグ角度"
+  ],
+  "环境℃": [
+    "Ambient (°C)",
+    "周囲温度（℃）"
+  ],
+  "状态": [
+    "Status",
+    "状態"
+  ],
+  "重新设置点阵": [
+    "Reset Grid",
+    "点群を再設定"
+  ],
+  "点阵位置改变。清空绑定并按新的点阵重新登记？": [
+    "The grid positions changed. Clear bindings and register the new grid?",
+    "点群位置が変更されました。タグ登録を消去して再登録しますか？"
+  ],
+  "列数或行数改变。清空绑定并按新的点阵重新登记？": [
+    "The number of columns or rows changed. Clear bindings and register the new grid?",
+    "列数または行数が変更されました。タグ登録を消去して新しい点群を登録しますか？"
+  ],
+  "请先选择读写器串口": [
+    "Select the reader serial port first",
+    "先にリーダーのシリアルポートを選択してください"
+  ],
+  "读写器线程仍在退出，请稍后再连接": [
+    "The reader thread is still stopping. Wait before reconnecting.",
+    "読取処理を停止中です。しばらく待ってから再接続してください。"
+  ],
+  "全部绑定完成": [
+    "All tags bound",
+    "全タグの登録が完了しました"
+  ],
+  "最近3秒：读到{0}/{1}枚；暂未读到：": [
+    "Last 3 seconds: {0}/{1} tags read; not seen:",
+    "直近3秒：{0}/{1}枚読取；未読："
+  ],
+  "本测试面已记录实距{0}m，重复和配置对比需保持同一位置；改变实际位置请另建实验": [
+    "This plane already has records at {0}m. Repeats and configuration comparisons must use the same position; create a new experiment to move it.",
+    "この測定面は実距離{0}mで記録済みです。繰返し・設定比較では同じ位置を使用してください。位置変更には新規実験が必要です。"
+  ],
+  "扫描就绪": [
+    "Scanning ready",
+    "読取準備完了"
+  ],
+  "参考CSV列名须为 time_s,temperature_c,node；time_s以喷洒开始为0，node如A1。仅显示曲线，不计算准确度。": [
+    "Reference CSV columns must be time_s,temperature_c,node. time_s=0 is spray start; node is a point such as A1. Curves only; no accuracy calculation.",
+    "参考CSVの列名はtime_s,temperature_c,nodeです。散水開始をtime_s=0とし、nodeはA1などの測定点です。曲線表示のみで精度は計算しません。"
+  ],
+  "原始采样已写入实验数据库，但CSV/报告导出失败：{0}。请保留实验目录并重试导出：{1}": [
+    "Raw samples are saved in the database, but CSV/report export failed: {0}. Keep the experiment folder and retry export: {1}",
+    "原データはデータベースに保存済みですが、CSV・レポートの出力に失敗しました：{0}。実験フォルダーを保持して再出力してください：{1}"
+  ],
+  "开始基准采集后显示RFID温度曲线；历史曲线请打开HTML报告。": [
+    "Start baseline acquisition to view live RFID temperatures. Open the HTML report for historical curves.",
+    "基準測定を開始するとRFID温度を表示します。過去の曲線はHTMLレポートで確認できます。"
+  ],
+  "尚未收到该标签温度": [
+    "No temperature received for this tag yet",
+    "このタグの温度はまだ受信していません"
+  ],
+  "试验进行中": [
+    "Test in Progress",
+    "試験実行中"
+  ],
+  "取消当前试验并关闭？已采原始数据保留。若正在手动喷洒，请先现场停止。": [
+    "Cancel the current test and close? Raw samples will be retained. If spraying manually, stop it first.",
+    "現在の試験を取り消して終了しますか？取得済み原データは保持します。散水中の場合は先に現場で停止してください。"
+  ],
+  "新建 / 查看配置": [
+    "New / View Setup",
+    "設定を作成・確認"
+  ],
+  "已核对实际天线安装": [
+    "Physical installation checked",
+    "実際の設置を確認済み"
+  ],
+  "刷新串口": [
+    "Refresh Ports",
+    "ポート一覧を更新"
+  ],
+  "连接读写器": [
+    "Connect Reader",
+    "リーダーを接続"
+  ],
+  "断开连接": [
+    "Disconnect",
+    "切断"
+  ],
+  "阈值为预实验起点，须按工作要求确认。未读到不填RSSI=0；测温质量与覆盖判定分别记录。": [
+    "Thresholds are pilot starting values; confirm them against your requirements. Missing RSSI is not zero. Temperature quality and coverage are evaluated separately.",
+    "しきい値は予備実験の初期値です。作業要件に合わせて確認してください。未読のRSSIを0で補完せず、温度品質と読取範囲を別々に評価します。"
+  ],
+  "保存公共设置": [
+    "Save Common Settings",
+    "共通設定を保存"
+  ],
+  "应用点阵与距离": [
+    "Apply Grid and Distances",
+    "点群・距離を適用"
+  ],
+  "候选/手动填写完整EPC": [
+    "Candidate / manually enter full EPC",
+    "候補／完全なEPCを手入力"
+  ],
+  "识别当前一枚": [
+    "Identify One Tag",
+    "現在の1枚を識別"
+  ],
+  "确认绑定并下一枚": [
+    "Bind and Next Tag",
+    "登録して次のタグへ"
+  ],
+  "解绑当前测点": [
+    "Unbind Current Point",
+    "選択点の登録を解除"
+  ],
+  "整面扫描核对": [
+    "Check Whole Plane",
+    "面全体の読取を確認"
+  ],
+  "加载绑定表": [
+    "Load Bindings",
+    "タグ登録を読込"
+  ],
+  "保存绑定表": [
+    "Save Bindings",
+    "タグ登録を保存"
+  ],
+  "演示：填充当前点阵模拟标签": [
+    "Demo: Fill Grid with Simulated Tags",
+    "デモ：点群に模擬タグを登録"
+  ],
+  "先识别一枚，再贴到对应标记处。多个未绑定EPC时不自动按信号最强绑定。移动整块支架后沿用原绑定。": [
+    "Identify one tag and attach it to its marked point. Multiple new EPCs are not resolved by strongest RSSI. Keep the same bindings when moving the whole board.",
+    "1枚ずつ識別して対応位置に固定してください。複数の未登録EPCからRSSI最大値で自動選択はしません。支架全体を移動してもタグ登録は引き継ぎます。"
+  ],
+  "已摆好标签角度与实际距离": [
+    "Tag angle and actual distance set",
+    "タグ角度・実測距離を確認済み"
+  ],
+  "开始本次定时采样": [
+    "Start Timed Sampling",
+    "今回の定時測定を開始"
+  ],
+  "取消本次": [
+    "Cancel Run",
+    "今回の測定を取消"
+  ],
+  "下一角度": [
+    "Next Angle",
+    "次の角度"
+  ],
+  "下一测试面": [
+    "Next Plane",
+    "次の測定面"
+  ],
+  "沿用第3页选择的平面、实测距离和标签角度。所有已绑定标签分别记录；喷水由现场手动完成。": [
+    "Uses the plane, actual distance and tag angle selected on page 3. All bound tags are recorded individually. Spray manually on site.",
+    "第3画面の測定面・実測距離・タグ角度を使用します。登録済みタグを個別に記録します。散水は現場で手動実施してください。"
+  ],
+  "部分标签无基准时允许继续，单独标为“无有效基准”，原始数据全部保留。\n无独立参考温度时，不评价准确性。长时间断读清零连续确认次数，继续观察；超时记为未确认。": [
+    "Continue with valid-baseline tags; others are marked No valid baseline. All raw readings are retained.\nWithout an independent reference, accuracy is not evaluated. Long read gaps reset consecutive confirmations; observation continues, and timeout means Not confirmed.",
+    "一部のタグに基準がなくても継続し、「有効基準なし」と表示して原データをすべて保持します。\n独立した参考温度がなければ精度は評価しません。長時間の未読では連続確認をリセットして観測を続け、時間切れは「未確認」とします。"
+  ],
+  "位置使用第2页选择的cm/m；示例高度须按现场测量修改。更改安装后另存新配置，原配置保留。": [
+    "Positions use cm/m selected on page 2. Replace example heights with actual measurements. Save a new configuration after installation changes; existing ones remain unchanged.",
+    "位置は第2画面のcm/mを使用します。高さの例を現場の実測値に変更してください。設置変更後は新しい設定として保存し、元の設定を保持します。"
+  ],
+  "保存为新配置并选用": [
+    "Save as New Configuration",
+    "新しい設定として保存・選択"
+  ],
+  "现场手动调速。起终点使用同一车上参考点；进入起点前先匀速，过终点后再减速。": [
+    "Adjust speed manually. Use the same vehicle reference point at both lines. Reach steady speed before entry and slow down after exit.",
+    "速度は現場で手動調整します。開始・終了線は車体上の同じ基準点で判断し、入線前に等速にして終線通過後に減速してください。"
+  ],
+  "开始一次通过（空格）": [
+    "Start Pass (Space)",
+    "走行開始（スペース）"
+  ],
+  "结束并计算（空格）": [
+    "Finish and Calculate (Space)",
+    "走行終了・計算（スペース）"
+  ],
+  "空间图支持旋转、缩放、点选详情和PNG导出；未测、未读到、样本不足分别标记。插值仅用于二维面内并标为估计。": [
+    "Rotate, zoom, select points and export PNG. Untested, unread and insufficient samples are distinct. Interpolation is limited to a 2D plane and marked as estimated.",
+    "空間図は回転・拡大縮小・点選択・PNG出力に対応します。未測定・未読・標本不足を区別し、補間は単一の2次元面内の推定結果として表示します。"
+  ],
+  "{0}枚标签；点阵宽 {1}、高 {2} {3}；距离：": [
+    "{0} tags; grid width {1}, height {2} {3}; distances:",
+    "{0}枚のタグ；点群幅{1}、高さ{2} {3}；距離："
+  ],
+  "项目JSON": [
+    "Project JSON",
+    "プロジェクトJSON"
+  ],
+  "Ant{0} 高度{1}m，朝向{2}°，俯仰{3}°": [
+    "Ant{0}: height {1}m, yaw {2}°, pitch {3}°",
+    "Ant{0}：地上高{1}m、左右角{2}°、上下角{3}°"
+  ],
+  "当前面尚有计划未完成": [
+    "Current Plane Is Incomplete",
+    "現在の測定面に未完了の条件があります"
+  ],
+  "本面已完成{0}个采样段，完整计划约{1}个。仍切换到下一面？": [
+    "This plane has {0} completed segments out of about {1} planned. Continue to the next plane?",
+    "現在の面は予定約{1}区間中{0}区間が完了しています。次の面に進みますか？"
+  ],
+  "未读到": [
+    "Unread",
+    "未読"
+  ],
+  "{0} ({1}条)": [
+    "{0} ({1} reads)",
+    "{0}（{1}件）"
+  ],
+  "下一枚 ": [
+    "Next tag ",
+    "次のタグ "
+  ],
+  "无": [
+    "None",
+    "なし"
+  ],
+  "绑定JSON": [
+    "Binding JSON",
+    "タグ登録JSON"
+  ],
+  "已稳定发现1枚未绑定标签，核对后确认": [
+    "One stable unbound tag found. Verify it before binding.",
+    "未登録タグを1枚安定して検出しました。確認して登録してください。"
+  ],
+  "运行错误：": [
+    "Runtime error: ",
+    "実行エラー："
+  ],
+  "程序错误：": [
+    "Program error: ",
+    "プログラムエラー："
+  ],
+  "天线检测：": [
+    "Antenna detection: ",
+    "アンテナ検出："
+  ],
+  "设备停止 / 错误": [
+    "Device stopped / error",
+    "機器停止／エラー"
+  ],
+  "参考文件包含不存在的测点 ": [
+    "Reference file contains an unknown point: ",
+    "参考ファイルに存在しない測定点があります："
+  ],
+  "#{0} 采样中 {1}/{2}s": [
+    "#{0} sampling {1}/{2}s",
+    "#{0} 測定中 {1}/{2}s"
+  ],
+  "读写器意外停止": [
+    "Reader stopped unexpectedly",
+    "リーダーが予期せず停止しました"
+  ],
+  "发现多枚新标签，请移开其他未绑定标签，再识别。候选：": [
+    "Multiple new tags found. Move the others away and identify again. Candidates: ",
+    "未登録タグを複数検出しました。他のタグを離して再識別してください。候補："
+  ],
+  "#{0} 通过计时 {1}s，目标时长 {2}s": [
+    "#{0} pass time {1}s; target duration {2}s",
+    "#{0} 走行時間{1}s、目標時間{2}s"
+  ],
+  "设备错误：": [
+    "Device error: ",
+    "機器エラー："
+  ],
+  "基准采集中 {0}s / 至少{1}s；新鲜有效基准 {2}/{3}": [
+    "Baseline acquisition {0}s / minimum {1}s; fresh valid baselines {2}/{3}",
+    "基準測定{0}s／最低{1}s；新しい有効基準{2}/{3}"
+  ],
+  "喷洒已标记 {0}s；计划{1}s，请现场停止后点击“记录喷洒结束”；已确认降温{2}枚": [
+    "Spray marked {0}s ago; planned {1}s. Stop spraying, then click Mark Spray End. Cooling confirmed for {2} tags.",
+    "散水記録から{0}s、予定{1}s。現場で停止して「散水終了を記録」を押してください。冷却確認済み{2}枚。"
+  ],
+  "喷洒后观察，剩余{0}s；已确认降温{1}/{2}": [
+    "Post-spray observation: {0}s remaining; cooling confirmed {1}/{2}",
+    "散水後の観測：残り{0}s；冷却確認{1}/{2}"
+  ],
+  "数值 {0} 超出允许范围 {1}–{2}": [
+    "Value {0} is outside the allowed range {1}–{2}",
+    "値{0}は許容範囲{1}～{2}外です"
+  ],
+  "数量必须为整数": [
+    "Count must be an integer",
+    "個数は整数で入力してください"
+  ],
+  "EPC应为完整的偶数位十六进制字符，至少8位": [
+    "EPC must contain an even number of hexadecimal digits, at least 8",
+    "EPCは8桁以上の偶数桁の16進文字列で入力してください"
+  ],
+  "每次天线读取次数须为1–5": [
+    "Reads per antenna visit must be between 1 and 5",
+    "アンテナ1巡回あたりの読取回数は1～5です"
+  ],
+  "测温RSSI下限不能大于上限": [
+    "Minimum temperature-quality RSSI cannot exceed the maximum",
+    "温度用RSSIの下限は上限以下にしてください"
+  ],
+  "温度质量范围上限须大于下限": [
+    "Maximum temperature must exceed minimum temperature",
+    "温度品質範囲の上限は下限より大きくしてください"
+  ],
+  "至少填写一个标签角度": [
+    "Enter at least one tag angle",
+    "タグ角度を少なくとも1つ入力してください"
+  ],
+  "至少启用一根天线": [
+    "Enable at least one antenna",
+    "アンテナを少なくとも1本有効にしてください"
+  ],
+  "单面最多500个测点": [
+    "A plane may contain at most 500 points",
+    "1つの面に設定できる測定点は500点までです"
+  ],
+  "多个测试面时移动间距须大于0": [
+    "Movement step must be positive when using multiple planes",
+    "複数面の場合、移動間隔は0より大きくしてください"
+  ],
+  "点阵最低一行低于地面，请提高中心高度或缩小间距": [
+    "The lowest row is below ground. Raise the grid center or reduce spacing.",
+    "最下段が地面より下にあります。中心高さを上げるか間隔を小さくしてください。"
+  ],
+  "天线端口不能重复": [
+    "Antenna ports must not be duplicated",
+    "アンテナポートは重複できません"
+  ],
+  "天线离地高度不能为负": [
+    "Antenna height cannot be negative",
+    "アンテナの地上高は負にできません"
+  ],
+  "不存在此测点": [
+    "This point does not exist",
+    "この測定点は存在しません"
+  ],
+  "该EPC已绑定到其他测点": [
+    "This EPC is already bound to another point",
+    "このEPCは別の測定点に登録済みです"
+  ],
+  "请先完成全部标签绑定": [
+    "Complete all tag bindings first",
+    "先にすべてのタグを登録してください"
+  ],
+  "请先建立并选择天线配置": [
+    "Create and select an antenna configuration first",
+    "先にアンテナ設定を作成・選択してください"
+  ],
+  "平面覆盖实验01": [
+    "Plane Coverage Experiment 01",
+    "平面読取範囲試験01"
+  ],
+  "固定参考面Y=0；Z为离地高度；从天线侧看由左到右、由上到下编号": [
+    "Fixed reference plane Y=0; Z is height above ground. Numbered left to right, top to bottom as viewed from the antenna.",
+    "固定基準面Y=0、Zは地上高。アンテナ側から見て左から右、上から下へ番号を付けます。"
+  ],
+  "绑定表与点阵尺寸不符": [
+    "Bindings do not match the grid dimensions",
+    "タグ登録と点群の寸法が一致しません"
+  ],
+  "同一EPC不能绑定到两个测点": [
+    "One EPC cannot be bound to two points",
+    "同じEPCを2つの測定点に登録できません"
+  ],
+  "配置编号不能重复": [
+    "Configuration IDs must be unique",
+    "設定IDは重複できません"
+  ],
+  "该实验目录正在另一个程序窗口中使用，请先关闭那个窗口": [
+    "This experiment folder is in use in another window. Close that window first.",
+    "この実験フォルダーは別のウィンドウで使用中です。先にそのウィンドウを閉じてください。"
+  ],
+  "Ant{0}切换失败，本次测量不能继续": [
+    "Ant{0} switching failed; this measurement cannot continue",
+    "Ant{0}の切替に失敗しました。今回の測定は続行できません。"
+  ],
+  "RFID空间信号实验报告": [
+    "RFID Spatial Signal Experiment Report",
+    "RFID空間信号実験レポート"
+  ],
+  "RFID 空间信号实验报告": [
+    "RFID Spatial Signal Experiment Report",
+    "RFID 空間信号実験レポート"
+  ],
+  "下载交互HTML": [
+    "Download Interactive HTML",
+    "操作可能なHTMLを保存"
+  ],
+  "导出空间图PNG": [
+    "Export Spatial PNG",
+    "空間図をPNG出力"
+  ],
+  "空间图记录标签在当前安装、环境下的接收与读取表现。OnChipRSSI 为0–31原始码，非dBm；缺失数据不补0。原始文件与本报告一起保存在实验目录。": [
+    "The spatial plot shows tag reception and read performance under the recorded setup and environment. OnChipRSSI is a raw code from 0 to 31, not dBm. Missing values are not filled with zero. Raw files are stored with this report.",
+    "空間図は記録した設置・環境でのタグの受信・読取状況を示します。OnChipRSSIは0～31の生値で、dBmではありません。欠測は0で補完せず、原データは本レポートと一緒に保存します。"
+  ],
+  "空间覆盖": [
+    "Spatial Coverage",
+    "空間の読取分布"
+  ],
+  "逐次结果与配置对比": [
+    "Trials and Configuration Comparison",
+    "各試験・アンテナ設定比較"
+  ],
+  "喷洒温度曲线": [
+    "Spray Temperature Curves",
+    "散水時の温度曲線"
+  ],
+  "动态验证": [
+    "Dynamic Verification",
+    "走行試験"
+  ],
+  "指标": [
+    "Metric",
+    "指標"
+  ],
+  "最长未读间隔(s)": [
+    "Longest unread interval (s)",
+    "最長未読間隔（s）"
+  ],
+  "二维插值估计": [
+    "2D Interpolation Estimate",
+    "2次元補間による推定"
+  ],
+  "重置视角": [
+    "Reset View",
+    "視点をリセット"
+  ],
+  "三维信号分布（实测点）": [
+    "3D Signal Distribution (measured points)",
+    "3次元信号分布（実測点）"
+  ],
+  "拖动旋转 · 滚轮缩放 · 点击查看测点。不同配置使用统一色标。": [
+    "Drag to rotate · Scroll to zoom · Click a point for details. Configurations share the same color scale.",
+    "ドラッグで回転・スクロールで拡大縮小・点を選択して詳細表示。設定間で共通の色尺度を使用します。"
+  ],
+  "● 有效实测": [
+    "● Measured",
+    "● 有効実測"
+  ],
+  "○ 未测": [
+    "○ Untested",
+    "○ 未測定"
+  ],
+  "× 未读到": [
+    "× Unread",
+    "× 未読"
+  ],
+  "△ 样本不足": [
+    "△ Insufficient samples",
+    "△ 標本不足"
+  ],
+  "选中测点": [
+    "Selected Point",
+    "選択した測定点"
+  ],
+  "点击一个测点查看坐标、EPC和数据量。": [
+    "Click a point to view its coordinates, EPC and sample counts.",
+    "点をクリックすると座標・EPC・データ数を表示します。"
+  ],
+  "测点状态": [
+    "Point Status",
+    "測定点の状態"
+  ],
+  "平面切片": [
+    "Plane Slice",
+    "測定面の断面図"
+  ],
+  "显示实测色块。勾选估计后，仅在该面有效点的凸包内进行IDW插值；缺测单元留空。": [
+    "Measured color blocks. When enabled, IDW estimation is limited to the convex hull of valid points within this plane; missing cells stay blank.",
+    "実測の色ブロックを表示します。推定を有効にすると、この面の有効点の凸包内だけでIDW補間し、欠測セルは空白にします。"
+  ],
+  "导出当前切片PNG": [
+    "Export Slice PNG",
+    "現在の断面図をPNG出力"
+  ],
+  "逐次试验": [
+    "Individual Trials",
+    "各試験の記録"
+  ],
+  "FAIL保留在通过率中；取消、设备中断、进程中断不作有效重复。参数随每次试验快照保存。": [
+    "FAIL trials remain in the pass-rate denominator. Canceled and interrupted trials do not count as valid repeats. Each trial preserves a conditions snapshot.",
+    "不合格の試験は合格率の分母に含めます。取消・機器停止・異常終了は有効な繰返しに数えません。条件は試験ごとに保存します。"
+  ],
+  "天线配置判定": [
+    "Antenna Configuration Assessment",
+    "アンテナ設定の評価"
+  ],
+  "VERIFIED仅限已登记安装配置与实测条件；PROVISIONAL表示更小端口组合尚未充分测试。测温有效区间和参考精度另行核对。": [
+    "VERIFIED applies only to registered installations and measured conditions. PROVISIONAL means smaller port combinations have not been sufficiently tested. Temperature-quality limits and reference accuracy require separate checks.",
+    "「検証済み」は登録した設置と実測条件に限ります。「暫定候補」は、より少ないポートの組合せが未検証であることを示します。温度の有効範囲・参考温度の精度は別途確認してください。"
+  ],
+  "点位与配置比较": [
+    "Point and Configuration Comparison",
+    "測定点・アンテナ設定の比較"
+  ],
+  "逐节点、距离、标签角度和配置分别汇总。数据不足不推断最少天线；新配置不混并。": [
+    "Summaries are separated by node, distance, tag angle and configuration. Insufficient data cannot establish a minimum antenna count. New configurations are not merged.",
+    "測定点・距離・タグ角度・設定ごとに集計します。データ不足から最少アンテナ数を推定せず、新しい設定を混合しません。"
+  ],
+  "喷洒温度响应": [
+    "Spray Temperature Response",
+    "散水後の温度応答"
+  ],
+  "导出温度曲线PNG": [
+    "Export Temperature PNG",
+    "温度曲線をPNG出力"
+  ],
+  "参考CSV仅作曲线对照；未提供独立参考时不评价温度准确性。采样缺口不连线；灰色点为质量范围外的原始温度。基准为喷洒前新鲜有效样本均值。": [
+    "Reference CSV is for curve comparison only. Without an independent reference, temperature accuracy is not evaluated. Gaps are not connected; gray points show raw temperatures outside quality limits. Baselines use fresh valid pre-spray samples.",
+    "参考CSVは曲線比較のみです。独立した参考温度がなければ温度精度を評価しません。未読区間は接続せず、品質範囲外の温度は灰色の点で表示します。基準は散水前の新しい有効値の平均です。"
+  ],
+  "动态速度结果": [
+    "Dynamic Speed Results",
+    "走行速度の結果"
+  ],
+  "目标速度现场手动调整；实测平均速度=测量区长度/人工起终点计时。覆盖达标：每标签达到RSSI阈值的读数不少于设定条数，且合格标签率与重复通过率达标。波动和中断另列供判断，第一版不将其作为动态通过门槛。最高速度仅限已测试条件。": [
+    "Adjust target speed manually. Measured mean speed is zone length divided by manual start/end timing. Coverage passes when enough readings per tag meet the RSSI threshold and the tag/pass-rate requirements are met. Variation and interruptions are reported separately and are not dynamic pass criteria in this version. Maximum speed is limited to tested conditions.",
+    "目標速度は手動調整し、実測平均速度は区間長÷手動計測時間で算出します。各タグのRSSI合格読取数、合格タグ率、繰返し合格率を満たすと合格です。本版では波動・中断を別に報告し、走行の合否条件には含めません。最高速度は実測した条件に限ります。"
+  ],
+  "逐标签RSSI与读取中断": [
+    "Per-Tag RSSI and Read Interruptions",
+    "タグごとのRSSI・読取中断"
+  ],
+  "导出RSSI曲线PNG": [
+    "Export RSSI PNG",
+    "RSSI曲線をPNG出力"
+  ],
+  "中断次数统计有效RSSI两次读取之间达到阈值的间隔；首尾未读单独记录，整次未读不记作0秒。中断是读取观察，不等同于射频链路物理断开。": [
+    "Interruptions count intervals between valid RSSI samples that reach the threshold. Leading/trailing unread time is recorded separately; a fully unread pass is not treated as zero seconds. These are read observations, not physical RF disconnect measurements.",
+    "中断数は有効RSSI間の間隔がしきい値に達した回数です。開始前後の未読は別に記録し、全区間未読を0秒とは扱いません。読取観測上の中断であり、物理的な電波切断を測定したものではありません。"
+  ],
+  "已测达标范围与速度": [
+    "Tested Passing Distance and Speed",
+    "実測した合格距離・速度"
+  ],
+  "按配置和标签角度分别统计；动态另按垂直距离分组。仅报告重复次数充分、通过率合格的已测条件，不推算极限或保证中间未测条件。": [
+    "Grouped by configuration and tag angle; dynamic results are also grouped by perpendicular distance. Only sufficiently repeated passing conditions are reported. No extrapolated limit or guarantee for untested intermediate conditions.",
+    "設定・タグ角度ごとに集計し、走行試験は垂直距離も区別します。十分な繰返し数と合格率を満たした実測条件のみを示し、限界値の外挿や未測定の中間条件を保証しません。"
+  ],
+  "HTML为当前数据快照，可离线打开。模型、天线安装位置、间距、角度以及原始数据请查看project.json、runs.json、raw_readings.csv、polls.csv和events.csv。": [
+    "This HTML is an offline snapshot. Geometry, antenna positions, spacing, angles and raw data are stored in project.json, runs.json, raw_readings.csv, polls.csv and events.csv.",
+    "本HTMLはオフライン表示可能なデータのスナップショットです。配置、アンテナ位置、間隔、角度、原データはproject.json、runs.json、raw_readings.csv、polls.csv、events.csvを参照してください。"
+  ],
+  "DEMO 演示模拟数据，不代表硬件性能": [
+    "DEMO simulated data — not hardware performance",
+    "DEMO 模擬データ・実機性能を示すものではありません"
+  ],
+  "真实采集模式": [
+    "Real Acquisition Mode",
+    "実測モード"
+  ],
+  "有效实测": [
+    "Measured",
+    "有効実測"
+  ],
+  "样本不足": [
+    "Insufficient samples",
+    "標本不足"
+  ],
+  "无有效基准": [
+    "No valid baseline",
+    "有効基準なし"
+  ],
+  "已确认降温": [
+    "Cooling confirmed",
+    "冷却確認済み"
+  ],
+  "未确认降温": [
+    "Cooling not confirmed",
+    "冷却未確認"
+  ],
+  "演示数据 / 非硬件性能": [
+    "Demo data / not hardware performance",
+    "模擬データ／実機性能ではありません"
+  ],
+  "实测采集数据": [
+    "Measured acquisition data",
+    "実測の取得データ"
+  ],
+  "X 横向(cm) · Y 距离(cm) · Z 离地高度(cm)": [
+    "X lateral (cm) · Y distance (cm) · Z height above ground (cm)",
+    "X 横方向（cm）・Y 距離（cm）・Z 地上高（cm）"
+  ],
+  "● 实测   ○ 未测   × 未读到   △ 样本不足": [
+    "● Measured   ○ Untested   × Unread   △ Insufficient",
+    "● 実測   ○ 未測定   × 未読   △ 標本不足"
+  ],
+  "0    RSSI原始码    31": [
+    "0    Raw RSSI code    31",
+    "0    RSSI生値    31"
+  ],
+  "IDW估计，非实测": [
+    "IDW estimate, not measured",
+    "IDW推定・実測ではありません"
+  ],
+  "实测色块": [
+    "Measured color blocks",
+    "実測の色ブロック"
+  ],
+  "估计结果 非实测：二维IDW，距离幂次2；仅有效点凸包内，缺测单元留白，不跨测试面推断。": [
+    "ESTIMATED, NOT MEASURED: 2D IDW, distance power 2. Valid-point convex hull only; missing cells stay blank. No inference between planes.",
+    "推定結果・実測ではありません：2次元IDW、距離のべき乗2。有効点の凸包内のみで、欠測セルは空白のままです。測定面の間は推定しません。"
+  ],
+  "显示实测色块。未测、未读到、样本不足分别标记。": [
+    "Measured color blocks. Untested, unread and insufficient samples are shown separately.",
+    "実測の色ブロックを表示します。未測定・未読・標本不足を別々に示します。"
+  ],
+  "RFID空间实验报告.html": [
+    "RFID_Spatial_Experiment_Report.html",
+    "RFID空間実験レポート.html"
+  ],
+  "实距m": [
+    "Actual distance (m)",
+    "実距離（m）"
+  ],
+  "角度": [
+    "Angle",
+    "角度"
+  ],
+  "重复": [
+    "Repeats",
+    "繰返し"
+  ],
+  "查询率": [
+    "Query rate",
+    "問い合わせ読取率"
+  ],
+  "最长未读s": [
+    "Longest unread (s)",
+    "最長未読（s）"
+  ],
+  "固定垂直距离m": [
+    "Fixed perpendicular distance (m)",
+    "固定の垂直距離（m）"
+  ],
+  "已测最远达标距离m": [
+    "Farthest passing tested distance (m)",
+    "実測済み最遠合格距離（m）"
+  ],
+  "已测最高达标目标速度m/s": [
+    "Highest passing tested target speed (m/s)",
+    "実測済み最高合格目標速度（m/s）"
+  ],
+  "距离m": [
+    "Distance (m)",
+    "距離（m）"
+  ],
+  "目标速度": [
+    "Target speed",
+    "目標速度"
+  ],
+  "平均查询率": [
+    "Mean query rate",
+    "平均問い合わせ読取率"
+  ],
+  "单标签温度更新Hz": [
+    "Temperature updates/tag (Hz)",
+    "タグあたり温度更新（Hz）"
+  ],
+  "平均RSSI标准差": [
+    "Mean RSSI standard deviation",
+    "平均RSSI標準偏差"
+  ],
+  "平均内部中断次数": [
+    "Mean internal interruption count",
+    "平均の内部中断回数"
+  ],
+  "条件（模式/距离/角度/速度）": [
+    "Condition (mode / distance / angle / speed)",
+    "条件（モード／距離／角度／速度）"
+  ],
+  "候选配置": [
+    "Candidate configuration",
+    "候補設定"
+  ],
+  "数量": [
+    "Count",
+    "数量"
+  ],
+  "需补测更小端口": [
+    "Smaller port combinations to test",
+    "追加測定が必要な少数ポート組合せ"
+  ],
+  "暂无喷洒数据": [
+    "No spray data yet",
+    "散水データはまだありません"
+  ],
+  "未填": [
+    "Not entered",
+    "未入力"
+  ],
+  "喷洒开始": [
+    "Spray start",
+    "散水開始"
+  ],
+  "喷洒结束": [
+    "Spray end",
+    "散水終了"
+  ],
+  "未评价准确性，仅曲线对照": [
+    "Accuracy not evaluated; curves only",
+    "精度評価なし・曲線比較のみ"
+  ],
+  "尚无完整结果": [
+    "No complete result yet",
+    "完了した結果はまだありません"
+  ],
+  "暂无动态数据": [
+    "No dynamic data yet",
+    "走行データはまだありません"
+  ],
+  "RSSI标准差": [
+    "RSSI standard deviation",
+    "RSSI標準偏差"
+  ],
+  "分段内波动": [
+    "Within-segment variation",
+    "区間内の波動"
+  ],
+  "内部中断次数": [
+    "Internal interruption count",
+    "内部中断回数"
+  ],
+  "首段未读s": [
+    "Leading unread (s)",
+    "開始側の未読（s）"
+  ],
+  "末段未读s": [
+    "Trailing unread (s)",
+    "終了側の未読（s）"
+  ],
+  "{0} · 标签角度 {1}° · {2}": [
+    "{0} · Tag angle {1}° · {2}",
+    "{0}・タグ角度{1}°・{2}"
+  ],
+  "有效实测 {0}\n未测 {1}\n未读到 {2}\n样本不足 {3}\n共 {4} 个位置": [
+    "Measured {0}\nUntested {1}\nUnread {2}\nInsufficient samples {3}\nTotal {4} positions",
+    "有効実測 {0}\n未測定 {1}\n未読 {2}\n標本不足 {3}\n合計 {4}位置"
+  ],
+  "{0}  EPC {1}\nX {2} cm\nY {3} cm\nZ {4} cm\n状态 {5}\nRSSI均值 {6}\n查询读取率 {7}\n最大未读 {8} s\n有效采样重复 {9}/{10}\n采样总次数 {11}": [
+    "{0}  EPC {1}\nX {2} cm\nY {3} cm\nZ {4} cm\nStatus {5}\nMean RSSI {6}\nQuery read rate {7}\nMax unread {8} s\nSufficient repeats {9}/{10}\nTotal trials {11}",
+    "{0}  EPC {1}\nX {2} cm\nY {3} cm\nZ {4} cm\n状態 {5}\nRSSI平均 {6}\n問い合わせ読取率 {7}\n最長未読 {8} s\n十分な標本の繰返し {9}/{10}\n測定総回数 {11}"
+  ],
+  "试验{0} · {1}m · {2}": [
+    "Test {0} · {1}m · {2}",
+    "試験{0}・{1}m・{2}"
+  ],
+  "{0} · 环境温度 {1}℃ · 蓝：有效RFID；灰：质量范围外；橙：参考": [
+    "{0} · Ambient {1}°C · Blue: valid RFID; gray: outside quality range; orange: reference",
+    "{0}・周囲温度{1}℃・青：有効RFID、灰：品質範囲外、橙：参考"
+  ],
+  "试验{0} · {1}m/s · {2}": [
+    "Test {0} · {1}m/s · {2}",
+    "試験{0}・{1}m/s・{2}"
+  ],
+  "{0} · RSSI原始码 · Ant1蓝 / Ant2绿 / Ant3橙 · 目标 {1}m/s": [
+    "{0} · Raw RSSI · Ant1 blue / Ant2 green / Ant3 orange · Target {1}m/s",
+    "{0}・RSSI生値・Ant1青／Ant2緑／Ant3橙・目標{1}m/s"
+  ],
+  "{0} · 读取 {1} 条 · RSSI均值 {2} · 标准差 {3} · 内部中断 {4} 次 · 最长未读 {5}s · 查询读取率 {6}": [
+    "{0} · {1} reads · Mean RSSI {2} · Standard deviation {3} · Internal interruptions {4} · Longest unread {5}s · Query read rate {6}",
+    "{0}・読取{1}件・RSSI平均{2}・標準偏差{3}・内部中断{4}回・最長未読{5}s・問い合わせ読取率{6}"
+  ],
+  "界面语言已切换为 ": [
+    "Interface language: ",
+    "表示言語："
+  ],
+  "配置 {0} · {1}：{2}": [
+    "Configuration {0} · {1}: {2}",
+    "設定{0}・{1}：{2}"
+  ],
+  "{0}绑定成功，请安装到标记处。{1}": [
+    "{0} bound. Attach the tag at the marked point. {1}",
+    "{0}を登録しました。印の位置に固定してください。{1}"
+  ],
+  "下一枚 {0}": [
+    "Next tag {0}",
+    "次のタグ {0}"
+  ],
+  "最近3秒：读到{0}/{1}枚；暂未读到：{2}；未登记EPC {3}枚。": [
+    "Last 3 seconds: {0}/{1} tags read; not seen: {2}; unregistered EPCs: {3}.",
+    "直近3秒：{0}/{1}枚読取；未読：{2}；未登録EPC：{3}枚。"
+  ],
+  "{0}枚标签；点阵宽 {1}、高 {2} {3}；距离：{4} {5}": [
+    "{0} tags; grid width {1}, height {2} {3}; distances: {4} {5}",
+    "{0}枚のタグ；点群幅{1}、高さ{2} {3}；距離：{4} {5}"
+  ],
+  "标签": [
+    "Tag",
+    "タグ"
+  ],
+  "基准温度": [
+    "Baseline temperature",
+    "基準温度"
+  ],
+  "确认状态": [
+    "Confirmation status",
+    "確認状態"
+  ],
+  "首次达到秒": [
+    "First crossing (s)",
+    "初回到達（s）"
+  ],
+  "连续确认完成秒": [
+    "Consecutive confirmation (s)",
+    "連続確認完了（s）"
+  ],
+  "观察到的最大温降": [
+    "Maximum observed drop",
+    "観測された最大温度低下"
+  ],
+  "参考": [
+    "Reference",
+    "参考"
+  ],
+  "RSSI原始码": [
+    "Raw RSSI code",
+    "RSSI生値"
+  ],
+  "Estimated, not measured": [
+    "Estimated, not measured",
+    "推定結果・実測ではありません"
+  ],
+  "plane": [
+    "Plane",
+    "平面"
+  ],
+  "cooling": [
+    "Spray",
+    "散水"
+  ],
+  "dynamic": [
+    "Dynamic",
+    "走行"
+  ],
+  "PASS": [
+    "Pass",
+    "合格"
+  ],
+  "FAIL": [
+    "Fail",
+    "不合格"
+  ],
+  "INVALID": [
+    "Invalid speed",
+    "速度無効"
+  ],
+  "COMPLETE": [
+    "Complete",
+    "完了"
+  ],
+  "CANCELLED": [
+    "Canceled",
+    "取消"
+  ],
+  "INTERRUPTED": [
+    "Interrupted",
+    "中断"
+  ],
+  "RUNNING": [
+    "Running",
+    "実行中"
+  ],
+  "RECORDED": [
+    "Recorded",
+    "記録済み"
+  ],
+  "NO_SPRAY": [
+    "No spray",
+    "散水なし"
+  ],
+  "INSUFFICIENT": [
+    "Insufficient samples",
+    "標本不足"
+  ],
+  "UNREAD": [
+    "Unread",
+    "未読"
+  ],
+  "UNMEASURED": [
+    "Untested",
+    "未測定"
+  ],
+  "MEASURED": [
+    "Measured",
+    "有効実測"
+  ],
+  "NO_BASELINE": [
+    "No valid baseline",
+    "有効基準なし"
+  ],
+  "CONFIRMED": [
+    "Cooling confirmed",
+    "冷却確認済み"
+  ],
+  "NOT_CONFIRMED": [
+    "Cooling not confirmed",
+    "冷却未確認"
+  ],
+  "PROVISIONAL": [
+    "Provisional candidate",
+    "暫定候補"
+  ],
+  "VERIFIED_IN_REGISTERED_CONFIGURATIONS": [
+    "Verified among registered configurations",
+    "登録した設定内で検証済み"
+  ],
+  "TESTED_ONLY": [
+    "Tested conditions only",
+    "実測条件のみ"
+  ],
+  "NO_CONFIRMED_PASS": [
+    "No sufficiently verified pass",
+    "十分に検証した合格条件なし"
+  ],
+  "Failed to load serial/core modules: {0}": [
+    "Failed to load serial/core modules: {0}",
+    "シリアル・コアモジュールの読込に失敗しました：{0}"
+  ],
+  "Connecting to RFID reader: {0}": [
+    "Connecting to RFID reader: {0}",
+    "RFIDリーダーに接続中：{0}"
+  ],
+  "RFID reader initialization failed.": [
+    "RFID reader initialization failed.",
+    "RFIDリーダーの初期化に失敗しました。"
+  ],
+  "Detecting antennas: put a tag in front of the array. Sweeping Ant1, Ant2, Ant3 (calibration phase)...": [
+    "Detecting antennas: put a tag in front of the array. Sweeping Ant1, Ant2, Ant3 (calibration phase)...",
+    "アンテナ検出中：タグをアンテナ前に置いてください。Ant1・Ant2・Ant3を校正走査します。"
+  ],
+  "Sensor Select setup failed.": [
+    "Sensor Select setup failed.",
+    "Sensor Selectの設定に失敗しました。"
+  ],
+  "Scanning started.": [
+    "Scanning started.",
+    "読取を開始しました。"
+  ],
+  "Re-initializing reader...": [
+    "Re-initializing reader...",
+    "リーダーを再初期化中です…"
+  ],
+  "Ant{0}: switch command was not ACKed - readings on this port cannot be trusted.": [
+    "Ant{0}: switch command was not ACKed - readings on this port cannot be trusted.",
+    "Ant{0}：切替の応答がありません。このポートの読取は使用できません。"
+  ],
+  "Y={0}cm · {1}": [
+    "Y={0}cm · {1}",
+    "Y={0}cm・{1}"
+  ],
+  "Polling set changed to: ": [
+    "Polling set changed to: ",
+    "使用アンテナを変更："
+  ],
+  "Re-detecting antennas...": [
+    "Re-detecting antennas...",
+    "アンテナを再検出中です…"
+  ],
+  "绑定文件须包含geometry点阵参数和bindings标签表，请选择保存的绑定JSON文件": [
+    "The binding file must contain geometry and bindings. Select a saved binding JSON file.",
+    "タグ登録ファイルにはgeometryとbindingsが必要です。保存した登録JSONを選択してください。"
+  ],
+  "绑定表的测点编号和EPC必须为文本": [
+    "Point IDs and EPCs in the binding file must be text.",
+    "測定点IDとEPCは文字列である必要があります。"
+  ],
+  "绑定文件的点阵参数格式不正确": [
+    "The geometry in the binding file has an invalid format.",
+    "タグ登録ファイルの配置形式が正しくありません。"
+  ],
+  "覆盖绑定表": [
+    "Overwrite Bindings",
+    "タグ登録を上書き"
+  ],
+  "规范化后的文件已存在：{0}。是否覆盖？": [
+    "The normalized filename already exists: {0}. Overwrite it?",
+    "拡張子を修正した保存先は既に存在します：{0}。上書きしますか？"
+  ],
+  "绑定表已保存：{0}": [
+    "Bindings saved: {0}",
+    "タグ登録を保存しました：{0}"
+  ],
+  "选择绑定表（也可选择扩展名不规范的旧文件）": [
+    "Select bindings (legacy filenames are also accepted)",
+    "タグ登録ファイルを選択（旧形式のファイル名にも対応）"
+  ],
+  "所有文件": [
+    "All Files",
+    "すべてのファイル"
+  ],
+  "所选文件不是有效的绑定JSON文件，请检查文件内容": [
+    "The selected file is not valid binding JSON. Check its contents.",
+    "選択したファイルは有効な登録JSONではありません。内容を確認してください。"
+  ],
+  "载入点阵与绑定表": [
+    "Load Grid and Bindings",
+    "点群とタグ登録を読み込む"
+  ],
+  "文件点阵为{0}列×{1}行，共{2}个位置、{3}枚已绑定标签。\n当前点阵为{4}列×{5}行。\n是否载入文件中的标签位置参数与绑定？当前设置的首面距离、测试面数量和移动距离将保留。": [
+    "File: {0} columns × {1} rows, {2} positions, {3} bound tags.\nCurrent grid: {4} columns × {5} rows.\nLoad the saved tag-position geometry and bindings? The current first-plane distance, plane count and movement step are retained.",
+    "ファイル：{0}列×{1}行、{2}点、登録済みタグ{3}枚。\n現在：{4}列×{5}行。\nタグ位置と登録を読み込みますか？現在の最初の面までの距離、面数、移動間隔は保持します。"
+  ],
+  "绑定表已加载：{0}/{1}枚标签，{2}列×{3}行": [
+    "Bindings loaded: {0}/{1} tags, {2} columns × {3} rows",
+    "登録読込完了：{0}/{1}枚、{2}列×{3}行"
+  ]
+}

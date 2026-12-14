@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+experiment_logs/
+outputs/
+last_project.json
+ui_preferences.json
+bindings*.json
+*.sqlite*
+*.db
+*.csv
+!reference_temperature_example.csv
+.env
+.env.*

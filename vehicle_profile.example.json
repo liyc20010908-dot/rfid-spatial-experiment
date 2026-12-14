@@ -1,0 +1,8 @@
+{
+  "approval": "pending",
+  "vehicle": {"model": null, "controller_version": null, "interface_reference": null},
+  "connection": {"host_platform": null, "adapter": null, "protocol": null},
+  "control": {"target_range_mps": null, "resolution_mps": null, "acceptance_feedback": null, "driver_override": null, "disconnect_behavior": null},
+  "telemetry": {"speed_signal": null, "minimum_rate_hz": null, "max_age_s": null},
+  "acceptance": {"speeds_mps": null, "tolerance_pct": null, "min_coverage": null, "min_steady_s": null, "repeats": null}
+}

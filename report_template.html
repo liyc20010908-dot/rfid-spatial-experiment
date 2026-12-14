@@ -1,0 +1,227 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RFID空间信号实验报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:#142339;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1600px;margin:auto;padding:20px}h1{margin:0;font-size:28px}h2{font-size:19px;margin:0 0 12px}button,select{font:inherit;border:1px solid #cad4e3;border-radius:5px;background:white;padding:7px 12px;color:inherit;cursor:pointer}button.primary{background:#1764ed;color:white}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:14px}.panel{background:white;border:1px solid #d2dbe8;border-radius:8px;padding:16px;margin-bottom:16px}.muted{color:#5b6a80}.warning{color:#944900}.layout{align-items:start;display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,1fr);gap:16px}#slice{height:330px}#temperature{height:420px}#dynamicSignal{height:360px}canvas{display:block;width:100%;touch-action:none}.chart{height:570px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #dae1eb;padding:7px;text-align:left;word-break:break-word}th{background:#e7edf5}.scroll{overflow:auto;max-height:480px}.legend{display:flex;flex-wrap:wrap;gap:18px}.detail{white-space:pre-wrap;font-size:14px}input[type=checkbox]{width:17px;height:17px}a{color:#1764ed}.tag{padding:3px 9px;border-radius:4px;background:#e6efff}.badge{color:#af4c00;font-weight:700}.sections>section{display:none}.sections>section.active{display:block}@media(max-width:900px){.layout{display:block}.chart{height:430px}main{padding:10px}}
+__SPATIAL_STYLE__
+</style><main>
+<div class="bar"><label data-no-i18n>Language / 语言 / 言語 <select id="language"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select></label><h1>RFID 空间信号实验报告</h1><strong id="demo" class="badge"></strong><span style="flex:1"></span><button onclick="downloadHTML()">下载交互HTML</button><button class="primary" onclick="savePNG('space')">导出空间图PNG</button></div>
+<p class="muted">空间图记录标签在当前安装、环境下的接收与读取表现。OnChipRSSI 为0–31原始码，非dBm；缺失数据不补0。原始文件与本报告一起保存在实验目录。</p>
+<div class="bar"><button onclick="section('spaceSection')">空间覆盖</button><button onclick="section('runsSection')">逐次结果与配置对比</button><button onclick="section('planeTempSection')">平面测温稳定性</button><button onclick="section('coolSection')">喷洒温度曲线</button><button onclick="section('dynamicSection')">动态验证</button></div>
+<div class="sections"><section id="spaceSection" class="active">
+<div class="bar spatial-navigation" role="group">
+<button type="button" data-spatial-view="single" aria-pressed="true">原三维点图</button>
+<button type="button" data-spatial-view="slices" aria-pressed="false">多距离剖面对比</button>
+<button type="button" data-spatial-view="compare" aria-pressed="false">三维配置对比</button>
+<label id="rotationPivotControl" class="rotation-pivot-control"><input type="checkbox" id="rotationPivotMarker" checked> <span>显示旋转中心（＋）</span></label>
+</div>
+<div id="singleSpace" class="spatial-views">
+<div class="panel bar"><label>天线配置 <select id="cfg" data-no-i18n></select></label><label>标签角度 <select id="angle"></select></label><label>指标 <select id="metric"><option value="mean">RSSI均值</option><option value="read_rate">查询读取率</option><option value="max_gap_s">最长未读间隔(s)</option></select></label><label>平面 <select id="plane"></select></label><label><input id="estimate" type="checkbox">二维插值估计</label><button onclick="resetView()">重置视角</button></div>
+<div class="layout"><div class="panel"><h2>三维信号分布（实测点）</h2><p class="muted">拖动旋转 · 滚轮缩放 · 点击查看测点。不同配置使用统一色标。</p><div id="singleAntennaInfo"></div><canvas class="chart" id="space"></canvas><div class="legend"><span>● 有效实测</span><span>○ 未测</span><span>× 未读到</span><span>△ 样本不足</span></div></div>
+<div><div class="panel"><h2>选中测点</h2><div id="detail" class="detail">点击一个测点查看坐标、EPC和数据量。</div></div><div class="panel"><h2>测点状态</h2><div id="counts" class="detail"></div></div><div class="panel"><h2>平面切片</h2><canvas id="slice" height="330"></canvas><p id="estimateNote" class="muted">显示实测色块。勾选估计后，仅在该面有效点的凸包内进行IDW插值；缺测单元留空。</p><button onclick="savePNG('slice')">导出当前切片PNG</button></div></div></div></div>
+<div id="newSpatial" class="panel spatial-views" hidden>
+<div class="spatial-controls"><label id="spatialProfileLabel">可比较的采样条件 <select id="spatialProfile" data-no-i18n></select></label><span id="spatialCondition" class="muted" data-no-i18n></span></div>
+<p id="spatialEmpty" hidden>暂无可展示的完整平面采样</p>
+<div id="spatialContents">
+<div id="sliceOverview" hidden>
+<div class="spatial-controls">
+<label>天线配置 <select id="sliceConfig" data-no-i18n></select></label>
+<div class="spatial-slice-toggle" role="group" id="sliceDirections"><span>截面方向</span>
+<button type="button" data-slice-direction="zx" aria-pressed="true">Z–X 正面</button>
+<button type="button" data-slice-direction="zy" aria-pressed="false">Z–Y 侧面</button>
+</div>
+<div class="spatial-slice-toggle" role="group" id="sliceModes"><span>显示方式</span>
+<button type="button" data-slice-mode="points" aria-pressed="true">实测点</button>
+<button type="button" data-slice-mode="heat" aria-pressed="false">连续色温图</button>
+</div></div>
+<p id="sliceDirectionNote" class="muted spatial-slice-note" data-no-i18n></p>
+<div id="sliceOverviewLegend" class="spatial-legend" data-no-i18n></div>
+<p id="sliceSelection" class="spatial-selection" data-no-i18n aria-live="polite"></p>
+<div id="sliceWall" class="spatial-slice-layout" data-no-i18n></div>
+</div>
+<div id="spatialCompare" hidden>
+<fieldset class="spatial-config-list" id="compareConfigList" data-no-i18n><legend id="compareConfigCount"></legend></fieldset>
+<div class="spatial-controls">
+<label>上色指标 <select id="compareMetric"><option value="signal">RSSI均值</option><option value="temp">最长无有效温度</option></select></label>
+<label>差值基准 <select id="compareReference" data-no-i18n></select></label>
+<label>平面 <select id="comparePlane" data-no-i18n></select></label>
+<label>测点 <select id="compareNode" data-no-i18n></select></label>
+<div role="group"><button type="button" data-camera="left" aria-label="↶">↶</button> <button type="button" data-camera="right" aria-label="↷">↷</button> <button type="button" data-camera="out" aria-label="−">−</button> <button type="button" data-camera="in" aria-label="+">+</button></div>
+<div id="layerSpacingControls" class="spatial-layer-spacing" role="group">
+<span>层距</span>
+<button type="button" data-layer-spacing="out">−</button>
+<button type="button" data-layer-spacing="reset" class="layer-spacing-value"><span id="layerSpacingPercent" aria-live="polite">100%</span></button>
+<button type="button" data-layer-spacing="in">+</button>
+</div>
+</div>
+<div id="compareLegend" class="spatial-legend" data-no-i18n></div>
+<p id="compareEmpty" hidden>请勾选要查看的配置。</p>
+<div id="compareScenes" class="spatial-scenes" data-no-i18n></div>
+</div></div></div></section>
+<section id="runsSection"><div class="panel"><h2>逐次试验</h2><p class="muted">FAIL保留在通过率中；取消、设备中断、进程中断不作有效重复。参数随每次试验快照保存。</p><div id="runTable" class="scroll"></div></div><div class="panel"><h2>天线配置判定</h2><p class="muted">VERIFIED仅限已登记安装配置与实测条件；PROVISIONAL表示更小端口组合尚未充分测试。测温有效区间和参考精度另行核对。</p><div id="minimumTable" class="scroll"></div><div id="conditionTable" class="scroll"></div><h2>点位与配置比较</h2><p class="muted">逐节点、距离、标签角度和配置分别汇总。数据不足不推断最少天线；新配置不混并。</p><div id="pointTable" class="scroll"></div></div></section>
+<section id="planeTempSection"><div class="panel">
+<h2>平面测温稳定性</h2>
+<div id="planeTempRuns" class="scroll"></div>
+<div class="bar"><label>试验 <select id="planeTempRun"></select></label><label>测点 <select id="planeTempNode"></select></label><button onclick="savePNG('planeTempChart')">导出温度曲线PNG</button></div>
+<p id="planeTempInfo" class="muted"></p>
+<canvas id="planeTempChart" style="height:240px" height="240"></canvas>
+<p class="muted">橙色表示温度超时；静态温度标准差供比较。</p>
+<div id="planeTempTags" class="scroll"></div>
+</div></section>
+<section id="coolSection"><div class="panel"><h2>喷洒温度响应</h2><div class="bar"><select id="coolRun"></select><select id="coolNode"></select><button onclick="savePNG('temperature')">导出温度曲线PNG</button></div><canvas id="temperature" height="420"></canvas><p id="coolInfo" class="detail"></p><p class="muted">参考CSV仅作曲线对照；未提供独立参考时不评价温度准确性。采样缺口不连线；灰色点为质量范围外的原始温度。基准为喷洒前新鲜有效样本均值。</p></div></section>
+<section id="dynamicSection"><div class="panel"><h2>动态速度结果</h2><p class="muted">人工计时速度由测量区长度和用时计算。模拟车速按带时标的反馈计算，缺失区间不计入平均速度。车速与标签覆盖分别判定。</p><div id="dynamicTable" class="scroll"></div><h2>逐标签RSSI与读取中断</h2><div class="bar"><select id="dynamicRun"></select><select id="dynamicNode"></select><button onclick="savePNG('dynamicSignal')">导出RSSI曲线PNG</button></div><div id="vehicleSpeedPanel" hidden><h3>车辆反馈速度</h3><canvas id="vehicleSpeed" height="240"></canvas></div><canvas id="dynamicSignal"></canvas><p id="dynamicInfo" class="detail"></p><p class="muted">中断次数统计有效RSSI两次读取之间达到阈值的间隔；首尾未读单独记录，整次未读不记作0秒。中断是读取观察，不等同于射频链路物理断开。</p><div id="dynamicTags" class="scroll"></div><h2>已测达标范围与速度</h2><p class="muted">按配置和标签角度分别统计；动态另按垂直距离分组。仅报告重复次数充分、通过率合格的已测条件，不推算极限或保证中间未测条件。</p><div id="limitsTable" class="scroll"></div></div></section></div>
+<p class="muted">HTML为当前数据快照，可离线打开。模型、天线安装位置、间距、角度以及原始数据请查看project.json、runs.json、raw_readings.csv、polls.csv和events.csv。</p></main>
+<script>const DATA=__DATA__;
+__I18N_BOOTSTRAP__
+
+const $=id=>document.getElementById(id),fmt=(v,n=2)=>v==null?'—':Number(v).toFixed(n),escapeHTML=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('demo').textContent=DATA.demo?'DEMO 演示模拟数据，不代表硬件性能':'真实采集模式';
+function section(id){document.querySelectorAll('.sections>section').forEach(e=>e.classList.toggle('active',e.id===id));if(id==='spaceSection')refreshSpatialView();if(id==='coolSection')drawTemperature();if(id==='dynamicSection')drawDynamic();if(id==='planeTempSection')drawPlaneTemperature()}
+function options(el,items){el.innerHTML='';items.forEach(([value,label])=>{let o=document.createElement('option');o.value=value;o.textContent=label;el.append(o)})}
+const G=DATA.project.geometry,S=DATA.project.settings,configs=DATA.configs;
+const emptyNodes=new Set(DATA.project.empty_nodes||[]);
+const nodeLabels=DATA.project.node_labels||{};
+function distance(plane){return DATA.runs.find(r=>r.status==='COMPLETE'&&r.conditions.mode==='plane'&&r.conditions.plane===plane)?.conditions.actual_distance_m??(G.first_distance_m+(plane-1)*G.step_m)}
+const statusName={MEASURED:'有效实测',UNMEASURED:'未测',UNREAD:'未读到',INSUFFICIENT:'样本不足',NO_BASELINE:'无有效基准',CONFIRMED:'已确认降温',NOT_CONFIRMED:'未确认降温'};
+options($('angle'),S.angles.map(a=>[a,a+'°']));options($('plane'),Array.from({length:G.planes},(_,i)=>[i+1,`${i+1}：${(distance(i+1)*100).toFixed(1)} cm`]));
+let yaw=-.55,pitch=-.27,zoom=1,hitPoints=[],drag=null,moved=false;
+function nodes(){
+  const points=[];
+  for(let r=0;r<G.rows;r++)for(let c=0;c<G.columns;c++){
+    const slot=String.fromCharCode(65+c)+(r+1);
+    if(!emptyNodes.has(slot))points.push({node:nodeLabels[slot]||slot,x_m:G.lateral_m+(c-(G.columns-1)/2)*G.horizontal_m,z_m:G.center_height_m+((G.rows-1)/2-r)*G.vertical_m});
+  }
+  return points;
+}
+function filtered(){let a=Number($('angle').value),cfg=$('cfg').value;return Array.from({length:G.planes},(_,i)=>nodes().map(n=>{let p=DATA.points.find(p=>p.config_id===cfg&&p.plane===i+1&&p.angle_deg===a&&p.node===n.node);return p||{...n,config_id:cfg,plane:i+1,y_m:distance(i+1),status:'UNMEASURED',repeats:0,required_repeats:S.repeats,epc:DATA.project.bindings[n.node]}})).flat()}
+function canvas(id){let c=$(id),r=c.getBoundingClientRect(),ratio=window.devicePixelRatio||1,w=Math.max(r.width,280),h=r.height||(id==='temperature'?420:id==='slice'?330:id==='dynamicSignal'?360:570);c.width=w*ratio;c.height=h*ratio;let x=c.getContext('2d');if(!x.rfidI18N){const original=x.fillText.bind(x);x.fillText=(value,...args)=>original(t(value),...args);x.rfidI18N=true}x.scale(ratio,ratio);x.fillStyle='white';x.fillRect(0,0,w,h);return {c,x,w,h}}
+function color(v){let metric=$('metric').value,span=metric==='mean'?31:metric==='read_rate'?1:Math.max(S.gap_s*5,1);let q=Math.min(1,Math.max(0,v/span));return `hsl(${225-200*q} 78% 49%)`}
+function symbol(x,px,py,p,r=5){x.lineWidth=1.8;x.strokeStyle=p.status==='INSUFFICIENT'?'#c57800':'#7b8290';x.fillStyle=color(p[$('metric').value]);x.beginPath();if(p.status==='MEASURED'){x.arc(px,py,r,0,Math.PI*2);x.fill()}else if(p.status==='UNREAD'){x.moveTo(px-r,py-r);x.lineTo(px+r,py+r);x.moveTo(px+r,py-r);x.lineTo(px-r,py+r);x.stroke()}else if(p.status==='INSUFFICIENT'){x.moveTo(px,py-r-1);x.lineTo(px+r,py+r);x.lineTo(px-r,py+r);x.closePath();x.stroke()}else{x.arc(px,py,r,0,Math.PI*2);x.stroke()}}
+function draw(){
+if($('singleSpace').hidden)return;
+let {x,w,h}=canvas('space'),pts=filtered(),cfg=reportConfig($('cfg').value);
+const layers=Array.from({length:G.planes},(_,i)=>({plane:i+1,distance_m:distance(i+1)}));
+hitPoints=paintSpatialScene(x,w,h,{
+    geometry:G,layers,points:pts,antennas:cfg?.antennas||[],frameAntennas:configs.flatMap(c=>c.antennas),
+    camera:{yaw,pitch,zoom},top:74,bottom:66,selectedPlane:Number($('plane').value),showPivot:$('rotationPivotMarker').checked,
+    paint:(point,px,py)=>symbol(x,px,py,point,5)
+});
+x.fillStyle='#142339';x.font='bold 15px sans-serif';
+x.fillText(reportConfigLabel($('cfg').value),18,24,w-36);
+x.font='12px sans-serif';x.fillStyle='#66758a';
+x.fillText(`${t('标签角度')} ${$('angle').value}° · ${t($('metric').selectedOptions[0].text)}`,18,43,w-36);
+x.fillText(antennaSummary(cfg),18,60,w-36);
+renderOriginalAntennaInfo(cfg);
+x.fillStyle='#223650';x.fillText('X 横向(cm) · Y 距离(cm) · Z 离地高度(cm)',18,h-42);x.fillText('● 实测   ○ 未测   × 未读到   △ 样本不足',18,h-20);
+let counts={MEASURED:0,UNMEASURED:0,UNREAD:0,INSUFFICIENT:0};pts.forEach(p=>counts[p.status]++);$('counts').textContent=`有效实测 ${counts.MEASURED}\n未测 ${counts.UNMEASURED}\n未读到 ${counts.UNREAD}\n样本不足 ${counts.INSUFFICIENT}\n共 ${pts.length} 个位置`;
+let grad=x.createLinearGradient(w-180,0,w-20,0);for(let i=0;i<=31;i++)grad.addColorStop(i/31,`hsl(${225-200*i/31} 78% 49%)`);x.fillStyle=grad;x.fillRect(w-180,h-40,160,10);x.fillStyle='#223650';x.fillText($('metric').value==='mean'?'0    RSSI原始码    31':$('metric').selectedOptions[0].text,w-180,h-12);drawSlice()}
+function detail(p){$('detail').textContent=`${p.node}  EPC ${p.epc||'未绑定'}\nX ${fmt(p.x_m*100)} cm\nY ${fmt(p.y_m*100)} cm\nZ ${fmt(p.z_m*100)} cm\n状态 ${statusName[p.status]||p.status}\nRSSI均值 ${fmt(p.mean)}\n查询读取率 ${p.read_rate==null?'—':fmt(p.read_rate*100)+'%'}\n最大未读 ${fmt(p.max_gap_s)} s\n有效采样重复 ${p.sufficient_repeats||0}/${p.required_repeats}\n采样总次数 ${p.repeats||0}`}
+$('space').addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=false;e.target.setPointerCapture(e.pointerId)});$('space').addEventListener('pointermove',e=>{if(drag){let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)>2)moved=true;yaw+=dx*.008;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy*.008));drag=[e.clientX,e.clientY];draw()}});$('space').addEventListener('pointerup',e=>{if(drag&&!moved){let r=e.target.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,near=hitPoints.map(p=>({...p,d:Math.hypot(p.x-px,p.y-py)})).sort((a,b)=>a.d-b.d)[0];if(near&&near.d<20)detail(near.p)}drag=null});$('space').addEventListener('pointercancel',()=>{drag=null});$('space').addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(3,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)));draw()},{passive:false});function resetView(){yaw=-.55;pitch=-.27;zoom=1;draw()}
+function hull(points){let p=points.map(p=>[p.x_m,p.z_m]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),lo=[],hi=[];for(let q of p){while(lo.length>1&&cross(lo.at(-2),lo.at(-1),q)<=0)lo.pop();lo.push(q)}for(let q of p.slice().reverse()){while(hi.length>1&&cross(hi.at(-2),hi.at(-1),q)<=0)hi.pop();hi.push(q)}return lo.slice(0,-1).concat(hi.slice(0,-1))}
+function inside(px,py,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>py)!=(b[1]>py))&&(px<(b[0]-a[0])*(py-a[1])/(b[1]-a[1])+a[0]))yes=!yes}return yes}
+function drawSlice(){let {x,w,h}=canvas('slice'),points=filtered().filter(p=>p.plane===Number($('plane').value)),cw=(w-55)/G.columns,ch=Math.min((h-75)/G.rows,cw),top=40,estimate=$('estimate').checked,valid=points.filter(p=>p.status==='MEASURED'),poly=hull(valid);x.font='12px sans-serif';x.fillStyle='#26364d';x.fillText(`Y=${fmt(distance(Number($('plane').value))*100,1)}cm · ${estimate?'IDW估计，非实测':'实测色块'}`,8,18);
+const byNode=new Map(points.map(point=>[point.node,point]));
+for(let r=0;r<G.rows;r++)for(let c=0;c<G.columns;c++){let slot=String.fromCharCode(65+c)+(r+1);if(emptyNodes.has(slot))continue;let p=byNode.get(nodeLabels[slot]||slot);if(!p)continue;let xx=40+c*cw,yy=top+r*ch;x.strokeStyle='#dde3ec';x.strokeRect(xx,yy,cw,ch);if(p.status==='MEASURED'){
+if(!estimate){x.fillStyle=color(p[$('metric').value]);x.fillRect(xx+1,yy+1,cw-2,ch-2)}else if(poly.length>=3){for(let u=0;u<cw;u+=4)for(let v=0;v<ch;v+=4){let wx=p.x_m+(u/cw-.5)*G.horizontal_m,wz=p.z_m+(.5-v/ch)*G.vertical_m;if(!inside(wx,wz,poly))continue;let ws=0,vs=0;valid.forEach(q=>{let d=Math.hypot(q.x_m-wx,q.z_m-wz),wt=1/Math.max(d*d,1e-10);ws+=wt;vs+=wt*q[$('metric').value]});x.fillStyle=color(vs/ws);x.fillRect(xx+u,yy+v,4,4)}}
+x.fillStyle=estimate?'#172b49':'white';x.fillText(p.node,xx+3,yy+Math.min(18,ch-2));}else symbol(x,xx+cw/2,yy+ch/2,p,6)}$('estimateNote').textContent=estimate?'估计结果 非实测：二维IDW，距离幂次2；仅有效点凸包内，缺测单元留白，不跨测试面推断。':'显示实测色块。未测、未读到、样本不足分别标记。'}
+function savePNG(id){let a=document.createElement('a');a.download=id==='planeTempChart'?`RFID_temperature_run_${$('planeTempRun').value}_${$('planeTempNode').value}.png`:`RFID_${id}_${$('cfg').value}_${$('angle').value}deg.png`;a.href=$(id).toDataURL('image/png');a.click()}
+function downloadHTML(){let blob=new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=t('RFID空间实验报告.html');a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function table(el,headers,rows){
+const configHeadings=['配置','天线配置','候选配置'];
+$(el).innerHTML='<table><thead><tr>'+headers.map(h=>'<th>'+escapeHTML(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>configHeadings.includes(headers[i])&&reportConfig(v)
+    ? '<td data-no-i18n data-report-config="'+escapeHTML(v)+'">'+escapeHTML(reportConfigLabel(v))+'</td>'
+    : '<td>'+escapeHTML(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+table('runTable',['试验','模式','配置','平面','实距m','角度','状态','结果','环境℃'],DATA.runs.map(r=>[r.id,r.conditions.mode,r.conditions.config.id,r.conditions.plane,r.conditions.actual_distance_m,r.conditions.angle_deg,r.status,r.result?.result,r.conditions.environment_c]));
+table('pointTable',['配置','平面','实距m','角度','测点','状态','重复','RSSI均值','查询率','最长未读s'],DATA.points.map(p=>[p.config_id,p.plane,p.distance_m,p.angle_deg,p.node,p.status,p.sufficient_repeats+'/'+p.required_repeats,fmt(p.mean),fmt(p.read_rate),fmt(p.max_gap_s)]));
+table('limitsTable',['模式','配置','角度','固定垂直距离m','速度来源','已测最远达标距离m','已测最高达标目标速度m/s','结论'],DATA.limits.map(r=>[r.mode,r.config_id,r.angle_deg,r.fixed_distance_m,r.mode==='dynamic'?speedSource(r.speed_source):null,r.largest_passing_tested_distance_m,r.highest_passing_tested_target_speed_mps,r.status]));
+function speedSource(source){return source==='vehicle_simulated'?'模拟车速':'人工计时'}
+table('dynamicTable',['试验','配置','目标m/s','速度来源','反馈均速m/s','人工计时m/s','反馈覆盖率','合格标签率','标签覆盖结果','结果'],
+  DATA.runs.filter(r=>r.conditions.mode==='dynamic').map(r=>[
+    r.id,r.conditions.config.id,r.conditions.settings.target_speed_mps,speedSource(r.conditions.vehicle?.source),
+    fmt(r.result?.vehicle_mean_mps,3),
+    fmt(r.result?.manual_speed_mps ?? (r.conditions.vehicle ? null : r.result?.actual_speed_mps),3),
+    r.result?.vehicle_coverage==null?'—':fmt(100*r.result.vehicle_coverage,1)+'%',
+    fmt(r.result?.qualified_tag_rate),r.result?.rfid_result,r.status==='COMPLETE'?r.result?.result:r.status
+  ]));
+table('conditionTable',['模式','配置','距离m','角度','目标速度','速度来源','重复','通过率','平均查询率','单标签温度更新Hz','平均RSSI标准差','平均内部中断次数','最差未读s','结论'],DATA.summaries.map(r=>[r.mode,r.config_id,r.distance_m,r.angle_deg,r.target_speed_mps,r.mode==='dynamic'?speedSource(r.speed_source):null,r.trials+'/'+r.required_repeats,fmt(r.pass_rate),fmt(r.mean_query_read_rate),fmt(r.mean_tag_temperature_hz),fmt(r.mean_rssi_stddev),fmt(r.mean_internal_gap_count),fmt(r.worst_gap_s),r.status]));
+table('minimumTable',['条件（模式/距离/角度/速度）','候选配置','数量','状态','需补测更小端口'],DATA.minimum.map(r=>[JSON.stringify(r.condition),r.config_id,r.antennas,r.status,r.missing.join(',')]));
+const temperatureRuns=DATA.runs.filter(r=>Object.hasOwn(DATA.plane_temperature,r.id));
+function selectedTemperatureRun(){return temperatureRuns.find(r=>r.id===Number($('planeTempRun').value))}
+function updatePlaneTemperatureNodes(){
+  const r=selectedTemperatureRun();
+  options($('planeTempNode'),(r?.conditions.nodes||[]).map(n=>[n.node,n.node]));
+  drawPlaneTemperature();
+}
+function drawPlaneTemperature(){
+  table('planeTempRuns',['试验','配置','距离m','角度','测温稳定性通过','最长无有效温度'],temperatureRuns.map(r=>{
+    const tags=Object.values(r.result.tags),worst=Math.max(...tags.map(m=>m.temperature_stability.max_gap_s));
+    return [r.id,r.conditions.config.id,r.conditions.actual_distance_m,r.conditions.angle_deg,r.result.temperature_pass_count+'/'+tags.length,fmt(worst)+' s'];
+  }));
+  const r=selectedTemperatureRun(),info=$('planeTempInfo');
+  if(!r){info.textContent='暂无完整的平面测温稳定性记录';return}
+  const settings=r.conditions.settings;
+  info.textContent=`每段 ${settings.sample_s} s · P95 ≤ ${settings.temperature_p95_s} s · 最长未更新 ≤ ${settings.temperature_gap_s} s · 至少 ${settings.temperature_min_reads} 条有效温度（本轮记录）`;
+  table('planeTempTags',['测点','有效温度数','首次有效读温','有效温度更新频率','温度更新间隔P95','最长无有效温度','温度超时次数','静态温度标准差','结论'],Object.entries(r.result.tags).map(([node,m])=>{
+    const s=m.temperature_stability, measure=(v,unit)=>v==null?'—':fmt(v)+' '+unit;
+    return [node,m.temperature_valid_reads,measure(s.first_s,'s'),measure(s.update_hz,'Hz'),measure(s.p95_s,'s'),measure(s.max_gap_s,'s'),s.timeout_count,measure(s.stddev_c,'°C'),s.status];
+  }));
+  const {x,w,h}=canvas('planeTempChart'),node=$('planeTempNode').value,tag=r.result.tags[node];
+  if(!tag)return;
+  const points=DATA.plane_temperature[r.id][tag.epc]||[],end=Math.max(.001,r.end_s);
+  const left=53,right=w-22,top=24,bottom=h-30,px=t=>left+t/end*(right-left);
+  let min=Infinity,max=-Infinity;
+  for(const [,v] of points){min=Math.min(min,v);max=Math.max(max,v)}
+  const low=min-.15,high=max+.15,py=v=>bottom-(v-low)/(high-low)*(bottom-top);
+  let prev=0;
+  x.fillStyle='#fff2de';
+  for(const time of [...points.map(p=>p[0]),end]){
+    if(time-prev>settings.temperature_gap_s){
+      const start=px(prev+settings.temperature_gap_s);
+      x.fillRect(start,top,px(time)-start,bottom-top);
+    }
+    prev=time;
+  }
+  x.font='12px sans-serif';
+  x.fillStyle='#26364d';
+  x.fillText(node+' · °C',10,16);
+  for(let i=0;i<=4;i++)x.fillText(fmt(end*i/4,1)+' s',px(end*i/4)-12,h-10);
+  if(!points.length){x.fillText('无有效温度',left,top+24);return}
+  for(const tick of [low,(low+high)/2,high])x.fillText(fmt(tick,1),8,py(tick)+4);
+  x.strokeStyle='#1764ed';
+  x.fillStyle='#1764ed';
+  x.beginPath();
+  let last=null;
+  for(const [time,v] of points){
+    if(last===null||time-last>settings.temperature_gap_s)x.moveTo(px(time),py(v));
+    else x.lineTo(px(time),py(v));
+    x.fillRect(px(time)-1,py(v)-1,2,2);
+    last=time;
+  }
+  x.stroke();
+}
+$('planeTempRun').onchange=updatePlaneTemperatureNodes;
+$('planeTempNode').onchange=drawPlaneTemperature;
+let cool=DATA.runs.filter(r=>r.conditions.mode==='cooling');
+function updateCoolNodes(){let r=cool.find(r=>r.id===Number($('coolRun').value));options($('coolNode'),(r?.conditions.nodes||[]).map(n=>[n.node,n.node]));drawTemperature()}
+function drawTemperature(){let {x,w,h}=canvas('temperature'),r=cool.find(r=>r.id===Number($('coolRun').value));if(!r){x.fillText('暂无喷洒数据',30,40);return}let n=r.conditions.nodes.find(n=>n.node===$('coolNode').value),rows=(DATA.traces[r.id]||[]).filter(p=>p.epc===n?.epc&&p.temperature!=null),ev=DATA.events[r.id]||[],spray=ev.find(e=>e.kind==='SPRAY_START'),start=spray?.t||0,values=rows.map(p=>p.temperature),refs=(r.conditions.reference||[]).filter(p=>p.node===n.node),maxT=Math.max(1,...rows.map(p=>p.t-start)),minT=Math.min(-10,...rows.map(p=>p.t-start)),lo=Math.min(...values,29)-.2,hi=Math.max(...values,30)+.2,px=t=>45+(t-minT)/(maxT-minT||1)*(w-75),py=v=>h-40-(v-lo)/(hi-lo)*(h-75);x.font='12px sans-serif';x.fillStyle='#26364d';x.fillText(`${n?.node} · 环境温度 ${r.conditions.environment_c??'未填'}℃ · 蓝：有效RFID；灰：质量范围外；橙：参考`,15,20);x.strokeStyle='#9aa9ba';x.beginPath();x.moveTo(45,35);x.lineTo(45,h-40);x.lineTo(w-30,h-40);x.stroke();
+function line(vv,col){x.strokeStyle=col;x.beginPath();let last=null;vv.forEach(p=>{if(last===null||p.t-last>r.conditions.settings.gap_s)x.moveTo(px(p.t-start),py(p.temperature));else x.lineTo(px(p.t-start),py(p.temperature));last=p.t});x.stroke()}
+let lastGood=null,settings=r.conditions.settings;x.strokeStyle='#2563eb';x.beginPath();for(let p of rows){let good=p.rssi!=null&&p.rssi>=settings.temp_rssi_low&&p.rssi<=settings.temp_rssi_high&&p.temperature>=settings.temperature_low&&p.temperature<=settings.temperature_high;if(!good){lastGood=null;continue}if(lastGood===null||p.t-lastGood>settings.gap_s)x.moveTo(px(p.t-start),py(p.temperature));else x.lineTo(px(p.t-start),py(p.temperature));lastGood=p.t}x.stroke();rows.filter(p=>p.rssi==null||p.rssi<settings.temp_rssi_low||p.rssi>settings.temp_rssi_high||p.temperature<settings.temperature_low||p.temperature>settings.temperature_high).forEach(p=>{x.fillStyle='#949ca8';x.fillRect(px(p.t-start)-2,py(p.temperature)-2,4,4)});line(refs.map(p=>({t:p.relative_s+start,temperature:p.temperature_c})),'#d97706');
+for(let e of ev.filter(e=>e.kind==='SPRAY_START'||e.kind==='SPRAY_END')){x.strokeStyle='#64748b';x.setLineDash([4,4]);x.beginPath();x.moveTo(px(e.t-start),35);x.lineTo(px(e.t-start),h-40);x.stroke();x.setLineDash([]);x.fillText(e.kind==='SPRAY_START'?'喷洒开始':'喷洒结束',px(e.t-start)+3,52)}for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4;x.fillText(v.toFixed(2),2,py(v))}for(let i=0;i<=4;i++){let t=minT+(maxT-minT)*i/4;x.fillText(t.toFixed(1)+'s',px(t)-10,h-15)}let m=r.result?.tags?.[n.node];$('coolInfo').textContent=m?JSON.stringify(Object.fromEntries(Object.entries({标签:n.node,基准温度:m.baseline_c,确认状态:statusName[m.cooling_status]||m.cooling_status,首次达到秒:m.first_cross_s,连续确认完成秒:m.confirmed_s,观察到的最大温降:m.max_observed_drop_c,参考:'未评价准确性，仅曲线对照'}).map(([key,value])=>[t(key),typeof value==='string'?t(value):value])),null,2):'尚无完整结果'}
+
+const dynamicRuns=DATA.runs.filter(r=>r.conditions.mode==='dynamic');
+function updateDynamicNodes(){let r=dynamicRuns.find(r=>r.id===Number($('dynamicRun').value));options($('dynamicNode'),(r?.conditions.nodes||[]).map(n=>[n.node,n.node]));drawDynamic()}
+function drawDynamic(){let {x,w,h}=canvas('dynamicSignal'),r=dynamicRuns.find(r=>r.id===Number($('dynamicRun').value));drawVehicleSpeed(r);if(!r){x.fillText('暂无动态数据',30,40);return}let node=$('dynamicNode').value,n=r.conditions.nodes.find(n=>n.node===node),rows=(DATA.traces[r.id]||[]).filter(p=>p.epc===n?.epc&&p.rssi!=null),duration=Math.max(r.end_s||1,...rows.map(p=>p.t)),px=t=>45+t/duration*(w-75),py=v=>h-35-v/31*(h-65),last=null,cols=['#2563eb','#0c9c69','#d97706'];x.font='12px sans-serif';x.fillStyle='#26364d';x.fillText(`${node} · RSSI原始码 · Ant1蓝 / Ant2绿 / Ant3橙 · 目标 ${r.conditions.settings.target_speed_mps}m/s`,12,18);x.strokeStyle='#9aa9ba';x.beginPath();x.moveTo(45,30);x.lineTo(45,h-35);x.lineTo(w-30,h-35);x.stroke();for(let v of [0,10,20,31])x.fillText(String(v),15,py(v));for(let i=0;i<=4;i++)x.fillText((duration*i/4).toFixed(1)+'s',px(duration*i/4)-12,h-12);for(let p of rows){x.fillStyle=cols[(p.antenna-1)%3];x.fillRect(px(p.t)-2,py(p.rssi)-2,4,4);if(last&&p.antenna===last.antenna&&p.t-last.t<r.conditions.settings.gap_s){x.strokeStyle=x.fillStyle;x.beginPath();x.moveTo(px(last.t),py(last.rssi));x.lineTo(px(p.t),py(p.rssi));x.stroke()}last=p}let m=r.result?.tags?.[node];$('dynamicInfo').textContent=m?`${node} · 读取 ${m.reads} 条 · RSSI均值 ${fmt(m.rssi_mean)} · 标准差 ${fmt(m.rssi_stddev)} · 内部中断 ${m.internal_gap_count} 次 · 最长未读 ${fmt(m.max_no_read_s)}s · 查询读取率 ${m.poll_read_rate==null?'—':fmt(m.poll_read_rate*100)+'%'}`:'尚无完整结果';table('dynamicTags',['测点','读取数','RSSI均值','RSSI标准差','分段内波动','内部中断次数','首段未读s','末段未读s','最长未读s','查询读取率'],Object.entries(r.result?.tags||{}).map(([node,m])=>[node,m.reads,fmt(m.rssi_mean),fmt(m.rssi_stddev),fmt(m.within_bin_stddev),m.internal_gap_count,fmt(m.leading_no_read_s),fmt(m.trailing_no_read_s),fmt(m.max_no_read_s),fmt(m.poll_read_rate)]))}
+$('dynamicRun').onchange=updateDynamicNodes;$('dynamicNode').onchange=drawDynamic;
+$('coolRun').onchange=updateCoolNodes;$('coolNode').onchange=drawTemperature;
+['cfg','angle','metric','plane','estimate'].forEach(id=>$(id).addEventListener('change',()=>{$('detail').textContent='点击一个测点查看坐标、EPC和数据量。';draw()}));
+__SPATIAL_SCRIPT__
+refreshReportNames();
+updateDynamicNodes();updateCoolNodes();updatePlaneTemperatureNodes();
+initializeSpatialReport();
+window.addEventListener('resize',()=>{
+ if($('spaceSection').classList.contains('active'))refreshSpatialView();
+ if($('coolSection').classList.contains('active'))drawTemperature();
+ if($('dynamicSection').classList.contains('active'))drawDynamic();
+ if($('planeTempSection').classList.contains('active'))drawPlaneTemperature();
+});
+installLanguages();
+</script></html>
